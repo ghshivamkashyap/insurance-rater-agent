@@ -404,9 +404,17 @@ Commit at the end of each milestone. Run `npm test` and `npm run build` before e
   env vars → Atlas Network Access `0.0.0.0/0`.
 - Verify on the live URL: upload the 10.4 MB Reliance PDF → run appears → refresh → trigger redeploy → still there; `/api/health` shows `ocr: true`.
 
+> **M0 done** (commit b2f82b2). **M1 code done and verified locally** against Atlas (13 tests, typecheck, lint, build
+> without secrets, production server smoke test: upload incl. 10.4 MB, 415/400/404 paths, dedupe, corrupted PDF → clear
+> failure, GridFS stream byte-identical, retry). Pending: first Render deploy + live persistence check (user action).
+
 **M2 — Extraction**
 - Page text: unpdf text layer; OCR (pdftoppm 300 dpi + tesseract) for pages without text; graceful when OCR is missing.
-- Gemini structured extraction (zod → response schema, temperature 0, retry once, timeout), quote verification, normalization.
+- Gemini structured extraction (zod → response schema, temperature 0, timeout), quote verification, normalization.
+  **Availability is the main risk** (see §17): retry 429/503 with backoff, then fall back through a model list
+  (e.g. gemini-3.5-flash → gemini-2.5-flash → …), then OCR-text-only extraction; record which model answered in `run.meta`.
+  The job timeout (`JOB_TIMEOUT_MS`, 8 min) must cover the retries.
+- Known model error to guard against: HDFC "NCB 25%" (previous policy) returned instead of "No Claim Bonus (35%)" (this policy).
 - Choose and pin `GEMINI_MODEL` by running the 4 samples against `tests/fixtures/expected-facts/` (accuracy first, then latency).
 - Record live outputs as `tests/fixtures/extraction/*.json`. Tests: normalization, quote verification, reply parsing — no live calls.
 
@@ -463,4 +471,28 @@ On the live URL, test at least one PDF that is **not** in the samples, one non-m
 | 2026-11-27 | Render **free tier** for now (sleeps after ~15 min idle) | No paid plan agreed yet; revisit before submission (Starter $7/mo) |
 | 2026-11-27 | LLM: Gemini via `@google/genai`; key verified (HTTP 200) | Free tier; extraction only. Model pinned in M2 |
 | 2026-11-27 | DB: user's Atlas cluster `cluster0`, database `insurance_rater`; connection + write verified (server 8.0) | Durable history across refresh/restart/redeploy |
-| 2026-11-27 | Git repo initialised locally, branch `main`, no remote yet | User creates the GitHub repo at M1 |
+| 2026-11-27 | Git repo `main`, remote `github.com/ghshivamkashyap/insurance-rater-agent` | User created it |
+| 2026-11-27 | Next.js 16.4 template defaults kept (`cacheComponents`, `partialPrefetching`, Turbopack); shadcn `base-nova` style (Base UI) | Pages are static shells + client SWR fetching, which fits Cache Components |
+| 2026-11-27 | Prettier (defaults) added and applied | User's editor formats on save with Prettier defaults; keeps diffs clean |
+| 2026-11-27 | Upload rate limit 30/hour/IP (Mongo TTL counter) | Protects the Gemini quota |
+
+---
+
+## 17. Gotchas learned so far
+
+- **Next.js 16 is not the Next.js in training data.** Read `node_modules/next/dist/docs/` before using an API (see AGENTS.md).
+  - Cache Components: DB-reading GET handlers call `await connection()` first; dynamic `params` in pages must be read inside
+    `<Suspense>` (see `src/app/runs/[id]/page.tsx`). `export const dynamic/revalidate` are removed.
+  - `proxy.ts` (ex-middleware) buffers request bodies up to **10 MB** (`experimental.proxyClientMaxBodySize`). If an
+    access-code proxy is added, exclude `/api/policies` from its matcher or raise the limit — the Reliance sample is 10.4 MB.
+  - `instrumentation.ts` and route handlers can live in different bundles: share singletons via `globalThis`
+    (`src/lib/db.ts`, `src/lib/worker.ts`).
+  - `output: "standalone"`: `npm start` runs `.next/standalone/server.js`; `postbuild` copies static assets locally;
+    a running local server locks `.next/standalone` on Windows (stop it before rebuilding).
+- pdf.js via unpdf: release documents with `doc.loadingTask.destroy()` (no `doc.destroy()`).
+- Vitest 5 needs `@types/node` ≥ 22; config is `vitest.config.mts`.
+- **Gemini test (2026-11-27, scratch script, 4 samples):** `gemini-3.5-flash` 59/60 fields correct on HDFC/Digit/Tata
+  (read Digit's faint `UP78FZ1372`; returned fuel = null for HDFC — no invention; only error HDFC NCB 25% vs 35%), 65–182 s
+  per PDF. Reliance (10.4 MB) and every `gemini-3.8-flash` call failed with **HTTP 503 "high demand"** even after 5
+  retries over ~4 min. Design M2 for overload: backoff, model fallback chain, OCR-only fallback.
+- Windows dev box has no Docker / tesseract / pdftoppm; `/api/health` locally shows `ocr: false` — expected.

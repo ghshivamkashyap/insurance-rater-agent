@@ -3,43 +3,237 @@
   "transcribed": "by hand from the rendered scan, M0 2026-11-27",
   "conventions": "value = text as printed (null when absent); page is 1-based; quote is verbatim from that page in reading order; status found | not_found | uncertain",
   "fields": {
-    "insurer": { "value": "Reliance General Insurance Company Limited", "page": 2, "quote": "Reliance General Insurance Company Limited.", "status": "found" },
-    "policyType": { "value": "Reliance Private Car Package Policy", "page": 2, "quote": "Reliance Private Car Package Policy- Schedule", "status": "found" },
-    "vehicleClass": { "value": "Private Car", "page": 2, "quote": "Reliance Private Car Package Policy- Schedule", "status": "found" },
-    "registrationNumber": { "value": "UP16CS5830", "page": 2, "quote": "Registration No. UP16CS5830", "status": "found" },
-    "rtoCode": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "derive UP16 from the registration number" },
-    "rtoLocation": { "value": "UTTAR PRADESH - Noida", "page": 2, "quote": "RTO Location UTTAR PRADESH - Noida", "status": "found" },
-    "vehicleMake": { "value": "RENAULT", "page": 2, "quote": "RENAULT KWID 1.0 RXT O", "status": "found" },
-    "vehicleModel": { "value": "KWID", "page": 2, "quote": "RENAULT KWID 1.0 RXT O", "status": "found" },
-    "variant": { "value": "1.0 RXT O", "page": 2, "quote": "RENAULT KWID 1.0 RXT O", "status": "found" },
-    "fuelType": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "no fuel field; proposal Q23 'driven by Non-conventional source of power?' left unticked (p11); CNG / LPG Kit 0.00 (p2)" },
-    "cubicCapacity": { "value": "999", "page": 2, "quote": "CC / HP 999", "status": "found" },
-    "manufactureYear": { "value": "OCT-2020", "page": 2, "quote": "Mfg. Month & Year OCT-2020", "status": "found" },
-    "registrationDate": { "value": "24-Dec-2020", "page": 5, "quote": "Date of Registration 24-Dec-2020", "status": "found" },
-    "ncbPercent": { "value": "25 %", "page": 2, "quote": "Deduct 25 % for NCB", "status": "found" },
-    "previousNcbPercent": { "value": "20", "page": 13, "quote": "NO CLAIM BONUS allowed under previous policy (%) 20", "status": "found" },
-    "policyStartDate": { "value": "23-Dec-2025", "page": 2, "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026", "status": "found" },
-    "policyEndDate": { "value": "22-Dec-2026", "page": 2, "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026", "status": "found" },
-    "issueDate": { "value": "12 Dec 2025", "page": 2, "quote": "12 Dec 2025 06:00", "status": "found", "note": "tax invoice date" },
-    "previousInsurer": { "value": "Reliance General Insurance Company Ltd.", "page": 13, "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd.", "status": "found" },
-    "previousPolicyStartDate": { "value": "23/12/2024", "page": 5, "quote": "From: 23/12/2024 To: 22/12/2025 midnight", "status": "found" },
-    "previousPolicyEndDate": { "value": "22-Dec-25", "page": 13, "quote": "Previous Policy Expiry 22-Dec-25", "status": "found", "note": "p5 prints the same date as 22/12/2025" },
-    "previousPolicyType": { "value": "Package Policy", "page": 13, "quote": "Type of Cover Package Policy", "status": "found", "note": "ticked box" },
-    "businessType": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "not printed; derived: renewal (same insurer)" },
+    "insurer": {
+      "value": "Reliance General Insurance Company Limited",
+      "page": 2,
+      "quote": "Reliance General Insurance Company Limited.",
+      "status": "found"
+    },
+    "policyType": {
+      "value": "Reliance Private Car Package Policy",
+      "page": 2,
+      "quote": "Reliance Private Car Package Policy- Schedule",
+      "status": "found"
+    },
+    "vehicleClass": {
+      "value": "Private Car",
+      "page": 2,
+      "quote": "Reliance Private Car Package Policy- Schedule",
+      "status": "found"
+    },
+    "registrationNumber": {
+      "value": "UP16CS5830",
+      "page": 2,
+      "quote": "Registration No. UP16CS5830",
+      "status": "found"
+    },
+    "rtoCode": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "derive UP16 from the registration number"
+    },
+    "rtoLocation": {
+      "value": "UTTAR PRADESH - Noida",
+      "page": 2,
+      "quote": "RTO Location UTTAR PRADESH - Noida",
+      "status": "found"
+    },
+    "vehicleMake": {
+      "value": "RENAULT",
+      "page": 2,
+      "quote": "RENAULT KWID 1.0 RXT O",
+      "status": "found"
+    },
+    "vehicleModel": {
+      "value": "KWID",
+      "page": 2,
+      "quote": "RENAULT KWID 1.0 RXT O",
+      "status": "found"
+    },
+    "variant": {
+      "value": "1.0 RXT O",
+      "page": 2,
+      "quote": "RENAULT KWID 1.0 RXT O",
+      "status": "found"
+    },
+    "fuelType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "no fuel field; proposal Q23 'driven by Non-conventional source of power?' left unticked (p11); CNG / LPG Kit 0.00 (p2)"
+    },
+    "cubicCapacity": {
+      "value": "999",
+      "page": 2,
+      "quote": "CC / HP 999",
+      "status": "found"
+    },
+    "manufactureYear": {
+      "value": "OCT-2020",
+      "page": 2,
+      "quote": "Mfg. Month & Year OCT-2020",
+      "status": "found"
+    },
+    "registrationDate": {
+      "value": "24-Dec-2020",
+      "page": 5,
+      "quote": "Date of Registration 24-Dec-2020",
+      "status": "found"
+    },
+    "ncbPercent": {
+      "value": "25 %",
+      "page": 2,
+      "quote": "Deduct 25 % for NCB",
+      "status": "found"
+    },
+    "previousNcbPercent": {
+      "value": "20",
+      "page": 13,
+      "quote": "NO CLAIM BONUS allowed under previous policy (%) 20",
+      "status": "found"
+    },
+    "policyStartDate": {
+      "value": "23-Dec-2025",
+      "page": 2,
+      "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026",
+      "status": "found"
+    },
+    "policyEndDate": {
+      "value": "22-Dec-2026",
+      "page": 2,
+      "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026",
+      "status": "found"
+    },
+    "issueDate": {
+      "value": "12 Dec 2025",
+      "page": 2,
+      "quote": "12 Dec 2025 06:00",
+      "status": "found",
+      "note": "tax invoice date"
+    },
+    "previousInsurer": {
+      "value": "Reliance General Insurance Company Ltd.",
+      "page": 13,
+      "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd.",
+      "status": "found"
+    },
+    "previousPolicyStartDate": {
+      "value": "23/12/2024",
+      "page": 5,
+      "quote": "From: 23/12/2024 To: 22/12/2025 midnight",
+      "status": "found"
+    },
+    "previousPolicyEndDate": {
+      "value": "22-Dec-25",
+      "page": 13,
+      "quote": "Previous Policy Expiry 22-Dec-25",
+      "status": "found",
+      "note": "p5 prints the same date as 22/12/2025"
+    },
+    "previousPolicyType": {
+      "value": "Package Policy",
+      "page": 13,
+      "quote": "Type of Cover Package Policy",
+      "status": "found",
+      "note": "ticked box"
+    },
+    "businessType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "not printed; derived: renewal (same insurer)"
+    },
     "premium": {
-      "odBasic": { "value": "5,064.16", "page": 2, "quote": "Basic OD including Add-on 5,064.16", "status": "found" },
-      "ncbDiscount": { "value": "-350.01", "page": 2, "quote": "Deduct 25 % for NCB -350.01", "status": "found" },
-      "odPremium": { "value": "4,714.00", "page": 2, "quote": "TOTAL OWN DAMAGE PREMIUM 4,714.00", "status": "found" },
-      "addOnList": { "value": ["Nil Depreciation", "Consumable Expenses", "Engine Protector", "Loss of Personal Belongings", "Key Protect cover", "Emergency Medical Assistance", "Assistance cover- 24/7 RSA"], "page": 2, "quote": "Nil Depreciation", "status": "found" },
-      "tyreProtector": { "value": "No", "page": 11, "quote": "Tyre Protector( Applicable only for annual Policy) No", "status": "found" },
-      "returnToInvoice": { "value": "No", "page": 11, "quote": "Return to Invoice (Applicable only for Annual Policy) No", "status": "found" },
-      "tpPremium": { "value": "2,094.00", "page": 2, "quote": "Basic Liability (TPPD 1) 2,094.00", "status": "found" },
-      "paOwnerDriver": { "value": "375.00", "page": 2, "quote": "Compulsory PA cover to Owner Driver 375.00", "status": "found" },
-      "legalLiabilityPaidDriver": { "value": "50.00", "page": 2, "quote": "Legal Liability to paid driver 50.00", "status": "found" },
-      "totalLiabilityPremium": { "value": "2,519.00", "page": 2, "quote": "TOTAL LIABILITY PREMIUM 2,519.00", "status": "found" },
-      "netPremium": { "value": "7,233.00", "page": 2, "quote": "TOTAL PACKAGE PREMIUM (Sec I + II + III) 7,233.00", "status": "found" },
-      "gst": { "value": "1302.00", "page": 2, "quote": "IGST (@18%) 1302.00", "status": "found" },
-      "totalPremium": { "value": "8,535.00", "page": 2, "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00", "status": "found" }
+      "odBasic": {
+        "value": "5,064.16",
+        "page": 2,
+        "quote": "Basic OD including Add-on 5,064.16",
+        "status": "found"
+      },
+      "ncbDiscount": {
+        "value": "-350.01",
+        "page": 2,
+        "quote": "Deduct 25 % for NCB -350.01",
+        "status": "found"
+      },
+      "odPremium": {
+        "value": "4,714.00",
+        "page": 2,
+        "quote": "TOTAL OWN DAMAGE PREMIUM 4,714.00",
+        "status": "found"
+      },
+      "addOnList": {
+        "value": [
+          "Nil Depreciation",
+          "Consumable Expenses",
+          "Engine Protector",
+          "Loss of Personal Belongings",
+          "Key Protect cover",
+          "Emergency Medical Assistance",
+          "Assistance cover- 24/7 RSA"
+        ],
+        "page": 2,
+        "quote": "Nil Depreciation",
+        "status": "found"
+      },
+      "tyreProtector": {
+        "value": "No",
+        "page": 11,
+        "quote": "Tyre Protector( Applicable only for annual Policy) No",
+        "status": "found"
+      },
+      "returnToInvoice": {
+        "value": "No",
+        "page": 11,
+        "quote": "Return to Invoice (Applicable only for Annual Policy) No",
+        "status": "found"
+      },
+      "tpPremium": {
+        "value": "2,094.00",
+        "page": 2,
+        "quote": "Basic Liability (TPPD 1) 2,094.00",
+        "status": "found"
+      },
+      "paOwnerDriver": {
+        "value": "375.00",
+        "page": 2,
+        "quote": "Compulsory PA cover to Owner Driver 375.00",
+        "status": "found"
+      },
+      "legalLiabilityPaidDriver": {
+        "value": "50.00",
+        "page": 2,
+        "quote": "Legal Liability to paid driver 50.00",
+        "status": "found"
+      },
+      "totalLiabilityPremium": {
+        "value": "2,519.00",
+        "page": 2,
+        "quote": "TOTAL LIABILITY PREMIUM 2,519.00",
+        "status": "found"
+      },
+      "netPremium": {
+        "value": "7,233.00",
+        "page": 2,
+        "quote": "TOTAL PACKAGE PREMIUM (Sec I + II + III) 7,233.00",
+        "status": "found"
+      },
+      "gst": {
+        "value": "1302.00",
+        "page": 2,
+        "quote": "IGST (@18%) 1302.00",
+        "status": "found"
+      },
+      "totalPremium": {
+        "value": "8,535.00",
+        "page": 2,
+        "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00",
+        "status": "found"
+      }
     }
   }
 }

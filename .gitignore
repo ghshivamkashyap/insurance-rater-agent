@@ -18,3 +18,8 @@ Thumbs.db
 
 # test & coverage artefacts
 coverage/
+
+# Next.js / TypeScript generated
+next-env.d.ts
+*.tsbuildinfo
+.vercel

@@ -3,37 +3,194 @@
   "transcribed": "by hand from the rendered scan, M0 2026-11-27",
   "conventions": "value = text as printed (null when absent); page is 1-based; quote is verbatim from that page in reading order; status found | not_found | uncertain",
   "fields": {
-    "insurer": { "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED", "page": 1, "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED", "status": "found" },
-    "policyType": { "value": "Auto Secure - Liability Only Policy", "page": 1, "quote": "Auto Secure - Liability Only Policy", "status": "found" },
-    "vehicleClass": { "value": "HATCH BACK", "page": 4, "quote": "Body Type HATCH BACK", "status": "uncertain", "note": "no explicit 'private car' label; hatchback body type and the Private Car product imply it" },
-    "registrationNumber": { "value": "DL 9C AB 2893", "page": 4, "quote": "Registration No. DL 9C AB 2893", "status": "found" },
-    "rtoCode": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "derive DL9C from the registration number" },
-    "rtoLocation": { "value": "DELHI", "page": 4, "quote": "RTO Location DELHI", "status": "found" },
-    "tariffZone": { "value": "A", "page": 4, "quote": "Zone A", "status": "found", "note": "IRDAI tariff zone, not a commission-grid cluster" },
-    "vehicleMake": { "value": "MARUTI", "page": 4, "quote": "MARUTI / ZEN ESTILO / LXI CNG", "status": "found" },
-    "vehicleModel": { "value": "ZEN ESTILO", "page": 4, "quote": "MARUTI / ZEN ESTILO / LXI CNG", "status": "found" },
-    "variant": { "value": "LXI CNG", "page": 4, "quote": "MARUTI / ZEN ESTILO / LXI CNG", "status": "found" },
-    "fuelType": { "value": "CNG", "page": 4, "quote": "Fuel Type CNG", "status": "found" },
-    "cubicCapacity": { "value": "998", "page": 4, "quote": "CC/KW 998", "status": "found" },
-    "manufactureYear": { "value": "2011", "page": 4, "quote": "Mfg. Year 2011", "status": "found" },
-    "registrationDate": { "value": "02/11/2011", "page": 4, "quote": "Date of Registration 02/11/2011", "status": "found" },
-    "ncbPercent": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "liability-only policy; previous NCB printed as NA (p11)" },
-    "policyStartDate": { "value": "01/04/2026", "page": 1, "quote": "Third-Party Cover 01/04/2026 (00:00 Hrs) 31/03/2027 (Midnight)", "status": "found" },
-    "policyEndDate": { "value": "31/03/2027", "page": 1, "quote": "Third-Party Cover 01/04/2026 (00:00 Hrs) 31/03/2027 (Midnight)", "status": "found" },
-    "receiptDate": { "value": "31/03/2026", "page": 10, "quote": "Receipt Date 31/03/2026", "status": "found" },
-    "previousInsurer": { "value": "TATA AIG GENERAL INSURANCE CO.LTD.", "page": 11, "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD.", "status": "found" },
-    "previousPolicyStartDate": { "value": "31/08/2023", "page": 11, "quote": "TP Cover Period: 31/08/2023(00:00 Hrs) to 30/08/2024(Midnight)", "status": "found" },
-    "previousPolicyEndDate": { "value": "30/08/2024", "page": 11, "quote": "Date of Expiry: 30/08/2024", "status": "found" },
-    "previousPolicyType": { "value": "Package", "page": 11, "quote": "Type of Cover: Package", "status": "found" },
-    "businessType": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "not printed; derived: renewal by the same-insurer rule, but cover lapsed 578 days (31/08/2024-31/03/2026)" },
+    "insurer": {
+      "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+      "page": 1,
+      "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+      "status": "found"
+    },
+    "policyType": {
+      "value": "Auto Secure - Liability Only Policy",
+      "page": 1,
+      "quote": "Auto Secure - Liability Only Policy",
+      "status": "found"
+    },
+    "vehicleClass": {
+      "value": "HATCH BACK",
+      "page": 4,
+      "quote": "Body Type HATCH BACK",
+      "status": "uncertain",
+      "note": "no explicit 'private car' label; hatchback body type and the Private Car product imply it"
+    },
+    "registrationNumber": {
+      "value": "DL 9C AB 2893",
+      "page": 4,
+      "quote": "Registration No. DL 9C AB 2893",
+      "status": "found"
+    },
+    "rtoCode": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "derive DL9C from the registration number"
+    },
+    "rtoLocation": {
+      "value": "DELHI",
+      "page": 4,
+      "quote": "RTO Location DELHI",
+      "status": "found"
+    },
+    "tariffZone": {
+      "value": "A",
+      "page": 4,
+      "quote": "Zone A",
+      "status": "found",
+      "note": "IRDAI tariff zone, not a commission-grid cluster"
+    },
+    "vehicleMake": {
+      "value": "MARUTI",
+      "page": 4,
+      "quote": "MARUTI / ZEN ESTILO / LXI CNG",
+      "status": "found"
+    },
+    "vehicleModel": {
+      "value": "ZEN ESTILO",
+      "page": 4,
+      "quote": "MARUTI / ZEN ESTILO / LXI CNG",
+      "status": "found"
+    },
+    "variant": {
+      "value": "LXI CNG",
+      "page": 4,
+      "quote": "MARUTI / ZEN ESTILO / LXI CNG",
+      "status": "found"
+    },
+    "fuelType": {
+      "value": "CNG",
+      "page": 4,
+      "quote": "Fuel Type CNG",
+      "status": "found"
+    },
+    "cubicCapacity": {
+      "value": "998",
+      "page": 4,
+      "quote": "CC/KW 998",
+      "status": "found"
+    },
+    "manufactureYear": {
+      "value": "2011",
+      "page": 4,
+      "quote": "Mfg. Year 2011",
+      "status": "found"
+    },
+    "registrationDate": {
+      "value": "02/11/2011",
+      "page": 4,
+      "quote": "Date of Registration 02/11/2011",
+      "status": "found"
+    },
+    "ncbPercent": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "liability-only policy; previous NCB printed as NA (p11)"
+    },
+    "policyStartDate": {
+      "value": "01/04/2026",
+      "page": 1,
+      "quote": "Third-Party Cover 01/04/2026 (00:00 Hrs) 31/03/2027 (Midnight)",
+      "status": "found"
+    },
+    "policyEndDate": {
+      "value": "31/03/2027",
+      "page": 1,
+      "quote": "Third-Party Cover 01/04/2026 (00:00 Hrs) 31/03/2027 (Midnight)",
+      "status": "found"
+    },
+    "receiptDate": {
+      "value": "31/03/2026",
+      "page": 10,
+      "quote": "Receipt Date 31/03/2026",
+      "status": "found"
+    },
+    "previousInsurer": {
+      "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
+      "page": 11,
+      "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD.",
+      "status": "found"
+    },
+    "previousPolicyStartDate": {
+      "value": "31/08/2023",
+      "page": 11,
+      "quote": "TP Cover Period: 31/08/2023(00:00 Hrs) to 30/08/2024(Midnight)",
+      "status": "found"
+    },
+    "previousPolicyEndDate": {
+      "value": "30/08/2024",
+      "page": 11,
+      "quote": "Date of Expiry: 30/08/2024",
+      "status": "found"
+    },
+    "previousPolicyType": {
+      "value": "Package",
+      "page": 11,
+      "quote": "Type of Cover: Package",
+      "status": "found"
+    },
+    "businessType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "not printed; derived: renewal by the same-insurer rule, but cover lapsed 578 days (31/08/2024-31/03/2026)"
+    },
     "premium": {
-      "odPremium": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "no OD section (liability only)" },
-      "tpPremium": { "value": "2094", "page": 5, "quote": "Basic TP premium ₹ 2094", "status": "found" },
-      "cngKitTp": { "value": "60", "page": 5, "quote": "Add: CNG / LPG kit TP (IMT 25) ₹ 60", "status": "found" },
-      "paOwnerDriver": { "value": "NA", "page": 1, "quote": "Compulsory PA Cover for Owner-Driver NA NA", "status": "found", "note": "not opted; p11 'Have standalone CPA >= 15 L'" },
-      "netPremium": { "value": "2154", "page": 5, "quote": "Net Premium (B) ₹ 2154", "status": "found" },
-      "gst": { "value": "388.00", "page": 5, "quote": "IGST@18% ₹ 388.00", "status": "found" },
-      "totalPremium": { "value": "2542", "page": 5, "quote": "Total Policy Premium ₹ 2542", "status": "found" }
+      "odPremium": {
+        "value": null,
+        "page": null,
+        "quote": null,
+        "status": "not_found",
+        "note": "no OD section (liability only)"
+      },
+      "tpPremium": {
+        "value": "2094",
+        "page": 5,
+        "quote": "Basic TP premium ₹ 2094",
+        "status": "found"
+      },
+      "cngKitTp": {
+        "value": "60",
+        "page": 5,
+        "quote": "Add: CNG / LPG kit TP (IMT 25) ₹ 60",
+        "status": "found"
+      },
+      "paOwnerDriver": {
+        "value": "NA",
+        "page": 1,
+        "quote": "Compulsory PA Cover for Owner-Driver NA NA",
+        "status": "found",
+        "note": "not opted; p11 'Have standalone CPA >= 15 L'"
+      },
+      "netPremium": {
+        "value": "2154",
+        "page": 5,
+        "quote": "Net Premium (B) ₹ 2154",
+        "status": "found"
+      },
+      "gst": {
+        "value": "388.00",
+        "page": 5,
+        "quote": "IGST@18% ₹ 388.00",
+        "status": "found"
+      },
+      "totalPremium": {
+        "value": "2542",
+        "page": 5,
+        "quote": "Total Policy Premium ₹ 2542",
+        "status": "found"
+      }
     }
   }
 }

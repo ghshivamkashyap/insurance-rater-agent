@@ -3,36 +3,188 @@
   "transcribed": "by hand from the rendered scan, M0 2026-11-27",
   "conventions": "value = text as printed (null when absent); page is 1-based; quote is verbatim from that page in reading order; status found | not_found | uncertain",
   "fields": {
-    "insurer": { "value": "Go Digit General Insurance Ltd.", "page": 1, "quote": "Go Digit General Insurance Ltd.", "status": "found" },
-    "policyType": { "value": "Digit Private Car Liability Only Policy", "page": 1, "quote": "Digit Private Car Liability Only Policy", "status": "found" },
-    "vehicleClass": { "value": "Private Car", "page": 1, "quote": "Digit Private Car Liability Only Policy", "status": "found" },
-    "registrationNumber": { "value": "UP78FZ1372", "page": 1, "quote": "UP78FZ1372", "status": "found", "note": "printed in faint grey next to 'Vehicle Registration No.'" },
-    "rtoCode": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "not printed separately; derive UP78 from the registration number" },
-    "rtoLocation": { "value": "Kanpur Nagar,UTTAR PRADESH", "page": 1, "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH", "status": "found" },
-    "vehicleMake": { "value": "HYUNDAI", "page": 1, "quote": "Make HYUNDAI", "status": "found" },
-    "vehicleModel": { "value": "SANTRO NEW", "page": 1, "quote": "SANTRO NEW/1.1MT CORPORATE", "status": "found" },
-    "variant": { "value": "1.1MT CORPORATE", "page": 1, "quote": "SANTRO NEW/1.1MT CORPORATE", "status": "found" },
-    "fuelType": { "value": "Petrol", "page": 1, "quote": "Fuel Type Petrol", "status": "found" },
-    "cubicCapacity": { "value": "1086 CC", "page": 1, "quote": "Cubic Capacity 1086 CC", "status": "found" },
-    "manufactureYear": { "value": "0001-01-01", "page": 1, "quote": "Year of Mfg. 0001-01-01", "status": "uncertain", "note": "printed value is a placeholder, not a valid year" },
-    "registrationYear": { "value": "2019", "page": 1, "quote": "Year of Regn. 2019", "status": "found" },
-    "ncbPercent": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "liability-only policy; no NCB" },
-    "policyStartDate": { "value": "25-Mar-2026", "page": 1, "quote": "25-Mar-2026 00:00:01", "status": "found" },
-    "policyEndDate": { "value": "24-Mar-2027", "page": 1, "quote": "24-Mar-2027 23:59:59", "status": "found" },
-    "issueDate": { "value": "24-Mar-2026", "page": 1, "quote": "Policy Issue Date 24-Mar-2026", "status": "found" },
-    "previousInsurer": { "value": "Go Digit General Insurance Limited", "page": 2, "quote": "Previous Insurer Go Digit General Insurance Limited", "status": "found" },
-    "previousPolicyEndDate": { "value": "24-Mar-2026", "page": 2, "quote": "Previous Policy Expiry Date 24-Mar-2026", "status": "found" },
-    "previousPolicyType": { "value": null, "page": null, "quote": null, "status": "not_found" },
-    "businessType": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "not printed; derived: renewal (same insurer)" },
+    "insurer": {
+      "value": "Go Digit General Insurance Ltd.",
+      "page": 1,
+      "quote": "Go Digit General Insurance Ltd.",
+      "status": "found"
+    },
+    "policyType": {
+      "value": "Digit Private Car Liability Only Policy",
+      "page": 1,
+      "quote": "Digit Private Car Liability Only Policy",
+      "status": "found"
+    },
+    "vehicleClass": {
+      "value": "Private Car",
+      "page": 1,
+      "quote": "Digit Private Car Liability Only Policy",
+      "status": "found"
+    },
+    "registrationNumber": {
+      "value": "UP78FZ1372",
+      "page": 1,
+      "quote": "UP78FZ1372",
+      "status": "found",
+      "note": "printed in faint grey next to 'Vehicle Registration No.'"
+    },
+    "rtoCode": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "not printed separately; derive UP78 from the registration number"
+    },
+    "rtoLocation": {
+      "value": "Kanpur Nagar,UTTAR PRADESH",
+      "page": 1,
+      "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH",
+      "status": "found"
+    },
+    "vehicleMake": {
+      "value": "HYUNDAI",
+      "page": 1,
+      "quote": "Make HYUNDAI",
+      "status": "found"
+    },
+    "vehicleModel": {
+      "value": "SANTRO NEW",
+      "page": 1,
+      "quote": "SANTRO NEW/1.1MT CORPORATE",
+      "status": "found"
+    },
+    "variant": {
+      "value": "1.1MT CORPORATE",
+      "page": 1,
+      "quote": "SANTRO NEW/1.1MT CORPORATE",
+      "status": "found"
+    },
+    "fuelType": {
+      "value": "Petrol",
+      "page": 1,
+      "quote": "Fuel Type Petrol",
+      "status": "found"
+    },
+    "cubicCapacity": {
+      "value": "1086 CC",
+      "page": 1,
+      "quote": "Cubic Capacity 1086 CC",
+      "status": "found"
+    },
+    "manufactureYear": {
+      "value": "0001-01-01",
+      "page": 1,
+      "quote": "Year of Mfg. 0001-01-01",
+      "status": "uncertain",
+      "note": "printed value is a placeholder, not a valid year"
+    },
+    "registrationYear": {
+      "value": "2019",
+      "page": 1,
+      "quote": "Year of Regn. 2019",
+      "status": "found"
+    },
+    "ncbPercent": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "liability-only policy; no NCB"
+    },
+    "policyStartDate": {
+      "value": "25-Mar-2026",
+      "page": 1,
+      "quote": "25-Mar-2026 00:00:01",
+      "status": "found"
+    },
+    "policyEndDate": {
+      "value": "24-Mar-2027",
+      "page": 1,
+      "quote": "24-Mar-2027 23:59:59",
+      "status": "found"
+    },
+    "issueDate": {
+      "value": "24-Mar-2026",
+      "page": 1,
+      "quote": "Policy Issue Date 24-Mar-2026",
+      "status": "found"
+    },
+    "previousInsurer": {
+      "value": "Go Digit General Insurance Limited",
+      "page": 2,
+      "quote": "Previous Insurer Go Digit General Insurance Limited",
+      "status": "found"
+    },
+    "previousPolicyEndDate": {
+      "value": "24-Mar-2026",
+      "page": 2,
+      "quote": "Previous Policy Expiry Date 24-Mar-2026",
+      "status": "found"
+    },
+    "previousPolicyType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found"
+    },
+    "businessType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "status": "not_found",
+      "note": "not printed; derived: renewal (same insurer)"
+    },
     "premium": {
-      "odPremium": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "no OD section (liability only)" },
-      "tpPremium": { "value": "3416.00", "page": 2, "quote": "Basic Third-Party Liability 3416.00", "status": "found" },
-      "legalLiabilityPaidDriver": { "value": "50.00", "page": 2, "quote": "Legal Liability to Paid Driver 50.00", "status": "found" },
-      "paOwnerDriver": { "value": "--", "page": 2, "quote": "PA cover for Owner-Driver --", "status": "found", "note": "not opted" },
-      "addOns": { "value": "0.00", "page": 2, "quote": "Addon Premium 0.00", "status": "found" },
-      "netPremium": { "value": "3466.00", "page": 2, "quote": "Net Premium 3466.00", "status": "found" },
-      "gst": { "value": "623.88", "page": 2, "quote": "CGST @ 9% = (₹311.94) + SGST/UTGST @ 9% = (₹311.94) 623.88", "status": "found" },
-      "totalPremium": { "value": "4089.88", "page": 2, "quote": "Final Premium 4089.88", "status": "found" }
+      "odPremium": {
+        "value": null,
+        "page": null,
+        "quote": null,
+        "status": "not_found",
+        "note": "no OD section (liability only)"
+      },
+      "tpPremium": {
+        "value": "3416.00",
+        "page": 2,
+        "quote": "Basic Third-Party Liability 3416.00",
+        "status": "found"
+      },
+      "legalLiabilityPaidDriver": {
+        "value": "50.00",
+        "page": 2,
+        "quote": "Legal Liability to Paid Driver 50.00",
+        "status": "found"
+      },
+      "paOwnerDriver": {
+        "value": "--",
+        "page": 2,
+        "quote": "PA cover for Owner-Driver --",
+        "status": "found",
+        "note": "not opted"
+      },
+      "addOns": {
+        "value": "0.00",
+        "page": 2,
+        "quote": "Addon Premium 0.00",
+        "status": "found"
+      },
+      "netPremium": {
+        "value": "3466.00",
+        "page": 2,
+        "quote": "Net Premium 3466.00",
+        "status": "found"
+      },
+      "gst": {
+        "value": "623.88",
+        "page": 2,
+        "quote": "CGST @ 9% = (₹311.94) + SGST/UTGST @ 9% = (₹311.94) 623.88",
+        "status": "found"
+      },
+      "totalPremium": {
+        "value": "4089.88",
+        "page": 2,
+        "quote": "Final Premium 4089.88",
+        "status": "found"
+      }
     }
   }
 }

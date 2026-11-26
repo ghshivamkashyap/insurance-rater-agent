@@ -1,0 +1,20 @@
+# Render Blueprint — New → Blueprint → pick this repo (or create a Docker web service by hand with the same settings).
+services:
+  - type: web
+    name: insurance-rater-agent
+    runtime: docker
+    plan: free # sleeps after ~15 min idle (first request ~1 min). Use "starter" to keep it awake.
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: MONGODB_URI # Atlas connection string — enter in the Render dashboard, never commit
+        sync: false
+      - key: MONGODB_DB
+        value: insurance_rater
+      - key: GEMINI_API_KEY # enter in the Render dashboard, never commit
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: MAX_UPLOAD_MB
+        value: "25"

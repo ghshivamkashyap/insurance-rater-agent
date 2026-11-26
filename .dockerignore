@@ -1,0 +1,16 @@
+# keep the Docker build context small and secret-free
+.git
+node_modules
+.next
+coverage
+.env
+.env*.local
+*.log
+.vscode
+.idea
+tests
+docs
+data/reference/sample-policies
+vitest.config.mts
+Dockerfile
+.dockerignore

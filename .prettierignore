@@ -1,0 +1,6 @@
+node_modules
+.next
+data
+components.json
+package-lock.json
+*.md
