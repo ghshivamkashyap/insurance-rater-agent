@@ -1,0 +1,43 @@
+{
+  "file": "pvt-car-comprehensive-hdfc-ergo.pdf",
+  "transcribed": "by hand from the rendered scan, M0 2026-11-27",
+  "conventions": "value = text as printed (null when absent); page is 1-based; quote is verbatim from that page in reading order; status found | not_found | uncertain. Page 3 (proposal transcript) repeats the page-1 schedule values identically.",
+  "fields": {
+    "insurer": { "value": "HDFC ERGO General Insurance Company Limited", "page": 1, "quote": "HDFC ERGO General Insurance Company Limited", "status": "found" },
+    "policyType": { "value": "PRIVATE CAR COMPREHENSIVE POLICY", "page": 1, "quote": "PRIVATE CAR COMPREHENSIVE POLICY", "status": "found" },
+    "vehicleClass": { "value": "Private Car", "page": 1, "quote": "PRIVATE CAR COMPREHENSIVE POLICY", "status": "found" },
+    "registrationNumber": { "value": "HR-26-FB-8239", "page": 1, "quote": "Registration No HR-26-FB-8239", "status": "found" },
+    "rtoCode": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "derive HR26 from the registration number" },
+    "rtoLocation": { "value": "GURGAON", "page": 1, "quote": "RTO GURGAON", "status": "found" },
+    "vehicleMake": { "value": "MAHINDRA", "page": 1, "quote": "Make MAHINDRA", "status": "found" },
+    "vehicleModel": { "value": "BOLERO NEO-N10 (R)", "page": 1, "quote": "Model BOLERO NEO-N10 (R)", "status": "found" },
+    "variant": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "variant is part of the printed model text (N10 (R))" },
+    "fuelType": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "no fuel field on the schedule (p1), proposal (p3) or any other page" },
+    "cubicCapacity": { "value": "1493", "page": 1, "quote": "Cubic Capacity /Watts 1493", "status": "found" },
+    "manufactureYear": { "value": "2023", "page": 1, "quote": "Year of Manufacture 2023", "status": "found" },
+    "bodyType": { "value": "SUV", "page": 1, "quote": "Body Type SUV", "status": "found" },
+    "ncbPercent": { "value": "35%", "page": 1, "quote": "Less: No Claim Bonus (35%)", "status": "found" },
+    "previousNcbPercent": { "value": "25%", "page": 1, "quote": "NCB 25%", "status": "found", "note": "printed at the end of the previous-policy row" },
+    "policyStartDate": { "value": "29/03/2026", "page": 1, "quote": "From 29/03/2026 To 28/03/2027", "status": "found" },
+    "policyEndDate": { "value": "28/03/2027", "page": 1, "quote": "From 29/03/2026 To 28/03/2027", "status": "found" },
+    "issueDate": { "value": "26/03/2026", "page": 1, "quote": "Issuance Date 26/03/2026", "status": "found" },
+    "previousInsurer": { "value": "TATA AIG GENERAL INSURANCE CO.LTD.", "page": 1, "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD.", "status": "found" },
+    "previousPolicyStartDate": { "value": "29/03/2025", "page": 1, "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD.", "status": "found" },
+    "previousPolicyEndDate": { "value": "28/03/2026", "page": 1, "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD.", "status": "found" },
+    "previousPolicyType": { "value": null, "page": null, "quote": null, "status": "not_found" },
+    "businessType": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "not printed; derived: rollover (previous insurer Tata AIG)" },
+    "premium": {
+      "odBasic": { "value": "2433", "page": 1, "quote": "Basic Own Damage 2433", "status": "found" },
+      "ncbDiscount": { "value": "852", "page": 1, "quote": "Less: No Claim Bonus (35%) 852", "status": "found" },
+      "addOns": { "value": "6472", "page": 1, "quote": "Total - Add on 6472", "status": "found" },
+      "addOnList": { "value": ["Zero Depreciation", "Engine and Gear box Protection", "Cost of Consumables", "Return to Invoice", "Emergency Assistance Wider", "Loss of Personal Belonging", "Enhanced Roadside Assistance Cover"], "page": 1, "quote": "Zero Depreciation (IRDAN125A0021V01201415) 1853", "status": "found" },
+      "odPremium": { "value": "8053", "page": 1, "quote": "Net Own Damage Premium (a) 8053", "status": "found", "note": "net OD after NCB, including add-ons" },
+      "tpPremium": { "value": "3416", "page": 1, "quote": "Basic Third Party Liability 3416", "status": "found" },
+      "netLiabilityPremium": { "value": "3816", "page": 1, "quote": "Net Liability Premium (b) 3816", "status": "found" },
+      "paOwnerDriver": { "value": null, "page": null, "quote": null, "status": "not_found", "note": "no CPA line on the schedule" },
+      "netPremium": { "value": "11869", "page": 1, "quote": "Total Package Premium (a+b) 11869", "status": "found" },
+      "gst": { "value": "2136", "page": 1, "quote": "Integrated Tax 18% 2136", "status": "found" },
+      "totalPremium": { "value": "14005", "page": 1, "quote": "Total Premium 14005", "status": "found" }
+    }
+  }
+}
