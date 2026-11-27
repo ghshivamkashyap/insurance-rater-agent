@@ -73,6 +73,7 @@ export interface RatingOutcome {
   insurerGrid: AnalysisResult["insurerGrid"];
   confidence: NonNullable<AnalysisResult["confidence"]>;
   clarifications: string[];
+  clarify: string[];
   explanation: string;
 }
 
@@ -157,6 +158,7 @@ export function rate(input: RatingInput): RatingOutcome {
       candidates: [],
       question:
         "Is this a comprehensive (package), stand-alone TP or stand-alone OD policy?",
+      clarify: ["policyType"],
     });
   }
   steps.push({
@@ -286,6 +288,7 @@ function assemble(
           confidence: 0,
           ...(leg.candidates?.length ? { candidates: leg.candidates } : {}),
           ...(leg.question ? { question: leg.question } : {}),
+          ...(leg.clarify?.length ? { clarify: leg.clarify } : {}),
         };
     }
   };
@@ -366,6 +369,9 @@ function assemble(
       : null,
     confidence,
     clarifications,
+    clarify: [
+      ...new Set(applicable.flatMap((c) => components[c].clarify ?? [])),
+    ],
     explanation,
   };
 }

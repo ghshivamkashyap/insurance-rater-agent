@@ -93,6 +93,11 @@ export function HistoryTable() {
                       <Link href={`/runs/${r.id}`} className="hover:underline">
                         {r.filename}
                       </Link>
+                      {r.parentRunId && (
+                        <span className="block text-xs font-normal text-muted-foreground">
+                          ↳ re-rated with answers
+                        </span>
+                      )}
                     </TableCell>
                     <TableCell>
                       {r.insurer ?? (

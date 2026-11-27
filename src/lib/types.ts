@@ -75,6 +75,8 @@ export interface ComponentResult {
   basis?: string;
   /** A question that would let the lookup finish (ambiguous / refused results). */
   question?: string;
+  /** Answer keys (see src/lib/rating/answers.ts) a reviewer can supply to re-rate. */
+  clarify?: string[];
 }
 
 export interface TraceStep {
@@ -115,6 +117,8 @@ export interface AnalysisResult {
   };
   /** Questions that would resolve an ambiguous / refused component. */
   clarifications?: string[];
+  /** Answer keys a reviewer can supply to re-rate this run. */
+  clarify?: string[];
 }
 
 export type RunStatus = "queued" | "processing" | "done" | "failed";

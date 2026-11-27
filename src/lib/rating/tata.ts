@@ -285,11 +285,24 @@ export function resolveTata(
   const businesses: TataRow["business"][] = n.businessType
     ? [BUSINESS[n.businessType]]
     : ["Brand New", "Renewal", "Rollover"];
-  const lapsed =
+  const gapTooLong =
     n.businessType &&
     n.businessType !== "NEW" &&
     n.coverGapDays != null &&
     n.coverGapDays > CONTINUITY_MAX_GAP_DAYS;
+  const lapsed = gapTooLong && !input.choices?.treatLapseAsContinuous;
+  if (gapTooLong && !lapsed) {
+    steps.push({
+      kind: "exception",
+      description: `Previous cover ended ${n.coverGapDays} days before this policy, but a reviewer confirmed it should be rated as a continuous ${(n.businessType ?? "").toLowerCase()}.`,
+      citations: factCite(input, "previousPolicyEndDate"),
+    });
+    penalties.push({
+      factor: 0.9,
+      reason: "lapsed policy rated as continuous on a reviewer's answer",
+      component,
+    });
+  }
   if (n.businessType && n.businessType !== "NEW" && n.coverGapDays == null) {
     warnings.push(
       "The previous policy's end date is not known, so continuity of cover could not be checked.",
@@ -333,6 +346,8 @@ export function resolveTata(
   const optionsFor = (bs: TataRow["business"][]): Option[] => {
     const opts: Option[] = [];
     for (const row of rules.rows) {
+      if (input.choices?.tataType && row.type !== input.choices.tataType)
+        continue;
       if (
         row.section !== section ||
         !bs.includes(row.business) ||
@@ -397,6 +412,7 @@ export function resolveTata(
         label: o.label,
       })),
       question: `Does Tata AIG treat this lapsed policy (${n.coverGapDays} days without cover) as a ${businesses[0]}? If so, the "${businesses[0]}" row would apply.`,
+      clarify: ["treatLapseAsContinuous"],
     };
     return out(
       component === "OD" ? leg : other,
@@ -406,7 +422,7 @@ export function resolveTata(
   if (n.businessType)
     steps.push({
       kind: "map",
-      description: `Business type ${n.businessType.toLowerCase()} → "${businesses[0]}" rows${n.coverGapDays != null ? ` (cover continuous: ${n.coverGapDays}-day gap)` : ""}.`,
+      description: `Business type ${n.businessType.toLowerCase()} → "${businesses[0]}" rows${n.coverGapDays == null ? "" : gapTooLong ? ` (${n.coverGapDays}-day gap, rated as continuous on a reviewer's answer)` : n.coverGapDays === 0 ? " (continuous cover)" : ` (continuous: ${n.coverGapDays}-day gap is within ${CONTINUITY_MAX_GAP_DAYS} days)`}.`,
       citations: factCite(input, "previousInsurer"),
     });
 
@@ -420,17 +436,20 @@ export function resolveTata(
     },
     {
       dim: "type",
+      answer: "tataType",
       name: "the Tata AIG vehicle type",
       question:
         "Which Tata AIG vehicle type is this (Compact, Mini, Mid Size, MPV SUV, High End, Ultra High End, Quadricycle)?",
     },
     {
       dim: "business",
+      answer: "businessType",
       name: "the business type",
       question: "Is this a brand-new vehicle, a renewal or a rollover?",
     },
     {
       dim: "fuel",
+      answer: "fuel",
       name: "the fuel type",
       question: "What fuel does the vehicle use?",
       inferred: inferred
@@ -439,6 +458,7 @@ export function resolveTata(
     },
     {
       dim: "ncb",
+      answer: "ncbPercent",
       name: "the NCB status",
       question: "Does this policy carry a No Claim Bonus?",
     },
@@ -467,7 +487,7 @@ export function resolveTata(
     );
     steps.push({
       kind: "match",
-      description: `Rate cell ${leg.citation.kind === "grid_xlsx" ? leg.citation.cell : ""}: ${pct(leg.ratePercent)}${rows.length > 1 ? ` — the same in all ${rows.length} rows that could apply (vehicle types${cols.length > 1 ? " and clusters" : ""}), so the unknown Tata vehicle type does not matter` : ""}.`,
+      description: `Rate cell ${leg.citation.kind === "grid_xlsx" ? leg.citation.cell : ""}: ${pct(leg.ratePercent)}${rows.length > 1 ? ` (same value in all ${rows.length} rows that could apply)` : ""}.`,
       citations: [leg.citation],
     });
     steps.push({

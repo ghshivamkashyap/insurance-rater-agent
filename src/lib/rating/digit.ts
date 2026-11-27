@@ -349,6 +349,7 @@ export function resolveDigit(
       },
       {
         dim: "fuel",
+        answer: "fuel",
         name: "the fuel type",
         question: "What fuel does the vehicle use (petrol, diesel or CNG)?",
         inferred: inferred
@@ -357,11 +358,13 @@ export function resolveDigit(
       },
       {
         dim: "cc",
+        answer: "cc",
         name: "the engine capacity",
         question: "What is the engine capacity (cc)?",
       },
       {
         dim: "age",
+        answer: "manufactureYear",
         name: "the vehicle age",
         question: "How old is the vehicle (year of manufacture)?",
       },

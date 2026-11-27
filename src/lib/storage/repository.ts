@@ -60,6 +60,11 @@ export interface RunDoc {
   autoRetries: number;
   /** A queued run is not picked up before this time (automatic retry back-off). */
   retryAt: Date | null;
+  /** Set when this run re-rates an earlier run with reviewer answers. */
+  parentRunId?: ObjectId | null;
+  answers?: Record<string, unknown> | null;
+  /** Normalised facts the rating used — lets reviewer answers re-rate the run without the LLM. */
+  normalized?: unknown;
   result: AnalysisResult | null;
   meta: RunMeta;
   createdAt: Date;
@@ -201,6 +206,46 @@ export class Repository {
     return this.runs.findOne({ _id: id });
   }
 
+  /**
+   * Stores a run that re-rates `parent` with reviewer answers. Re-rating is deterministic and takes
+   * milliseconds, so the run is saved already done (it never goes through the queue).
+   */
+  async createAnsweredRun(
+    parent: RunDoc,
+    answers: Record<string, unknown>,
+    result: AnalysisResult,
+    normalized: unknown,
+    meta: Partial<RunMeta>,
+  ): Promise<RunDoc> {
+    const now = new Date();
+    const run: RunDoc = {
+      _id: new ObjectId(),
+      policyId: parent.policyId,
+      filename: parent.filename,
+      status: "done",
+      error: null,
+      attempts: 0,
+      interruptions: 0,
+      autoRetries: 0,
+      retryAt: null,
+      parentRunId: parent._id,
+      answers,
+      normalized,
+      result,
+      meta: {
+        ...emptyMeta(),
+        ...meta,
+        startedAt: now,
+        finishedAt: now,
+        durationMs: 0,
+      },
+      createdAt: now,
+      updatedAt: now,
+    };
+    await this.runs.insertOne(run);
+    return run;
+  }
+
   /** Newest first. `before` is a cursor: the `createdAt` of the last row of the previous page. */
   listRuns({
     limit,
@@ -211,7 +256,7 @@ export class Repository {
   }): Promise<RunDoc[]> {
     return this.runs
       .find(before ? { createdAt: { $lt: before } } : {}, {
-        projection: { "result.trace": 0 },
+        projection: { "result.trace": 0, normalized: 0 },
       })
       .sort({ createdAt: -1, _id: -1 })
       .limit(limit)
@@ -279,6 +324,7 @@ export class Repository {
     id: ObjectId,
     result: AnalysisResult,
     meta: Partial<RunMeta>,
+    normalized?: unknown,
   ): Promise<void> {
     const now = new Date();
     const run = await this.runs.findOne(
@@ -293,6 +339,7 @@ export class Repository {
           status: "done",
           error: null,
           result,
+          ...(normalized !== undefined ? { normalized } : {}),
           ...Object.fromEntries(
             Object.entries(meta).map(([k, v]) => [`meta.${k}`, v]),
           ),

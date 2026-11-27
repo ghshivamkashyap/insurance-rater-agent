@@ -289,6 +289,44 @@ describe("runs", () => {
   });
 });
 
+describe("answered runs", () => {
+  it("stores a re-rated run as done, linked to its parent, with answers and facts", async () => {
+    const repo = await freshRepo();
+    const { policy } = await repo.savePolicy(
+      "p.pdf",
+      samplePolicy("pvt-car-satp-go-digit"),
+    );
+    const parent = await repo.createRun(policy);
+    await repo.completeRun(
+      parent._id,
+      fakeResult(),
+      { stage: "test" },
+      { fuel: "PETROL" },
+    );
+    const stored = (await repo.getRun(parent._id))!;
+    expect(stored.normalized).toEqual({ fuel: "PETROL" });
+
+    const child = await repo.createAnsweredRun(
+      stored,
+      { fuel: "DIESEL" },
+      fakeResult(),
+      { fuel: "DIESEL" },
+      { stage: "reviewer-answers" },
+    );
+    const reloaded = await repo.getRun(child._id);
+    expect(reloaded).toMatchObject({
+      status: "done",
+      answers: { fuel: "DIESEL" },
+      normalized: { fuel: "DIESEL" },
+    });
+    expect(reloaded?.parentRunId?.equals(parent._id)).toBe(true);
+    expect(await repo.claimNextQueued()).toBeNull(); // never queued
+    const list = await repo.listRuns({ limit: 5 });
+    expect(list[0]._id.equals(child._id)).toBe(true);
+    expect("normalized" in list[0]).toBe(false); // heavy field left out of the history list
+  });
+});
+
 describe("rate limiting", () => {
   it("allows up to the limit in a window, then blocks", async () => {
     const repo = await freshRepo();

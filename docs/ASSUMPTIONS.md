@@ -116,3 +116,8 @@ those facts' quotes could not be verified against the page text, × each penalty
 mismatch / vehicle class not stated / continuity unchecked, 0.85 assumed cluster meaning). Overall = the weakest applicable
 component; ≥ 0.8 high, ≥ 0.5 medium, otherwise low. A component's `confidence` field is 0 unless it is resolved; the
 overall confidence also describes refusals (how sure we are that no rate applies).
+
+**A29 — Reviewer answers.** Answers re-rate a run deterministically from its stored normalised facts; answered facts are
+recorded with source "user" and confidence 1, and the original run is kept unchanged. "Rate the lapsed policy as
+continuous" is a reviewer decision, not evidence from the grid, so it carries a ×0.9 confidence penalty and is stated in
+the trace. Go Digit's "few RTOs are declined" notes cannot be answered from the policy and stay ambiguous.

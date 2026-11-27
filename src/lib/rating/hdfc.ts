@@ -277,6 +277,7 @@ export function resolveHdfc(
         ],
         candidates: [],
         question: "What is the policy's net own-damage premium (after NCB)?",
+        clarify: ["odPremium"],
       },
       TP: tp,
       steps,
@@ -404,11 +405,13 @@ export function resolveHdfc(
   const unknown: UnknownDim[] = [
     {
       dim: "zone",
+      answer: "rtoLocation",
       name: "the zone",
       question: "Which city/district is the vehicle registered in?",
     },
     {
       dim: "fuel",
+      answer: "fuel",
       name: "the fuel type",
       question:
         "Is the vehicle petrol (incl. EV/hybrid) or non-petrol (diesel/CNG/LPG)?",
@@ -418,6 +421,7 @@ export function resolveHdfc(
     },
     {
       dim: "ncb",
+      answer: "ncbPercent",
       name: "the NCB status",
       question: "Does this policy carry a No Claim Bonus?",
     },

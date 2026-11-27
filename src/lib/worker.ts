@@ -80,19 +80,24 @@ class Worker {
       if (!policy)
         throw new Error(`policy ${run.policyId.toHexString()} not found`);
       const pdf = await repo.readPdf(policy);
-      const { result, pageCount, extraction } = await withTimeout(
+      const { result, pageCount, extraction, normalized } = await withTimeout(
         analyzePolicy({ pdf, filename: policy.filename }),
         JOB_TIMEOUT_MS,
       );
       if (policy.pageCount == null)
         await repo.setPageCount(policy._id, pageCount);
-      await repo.completeRun(run._id, result, {
-        stage: PIPELINE_STAGE,
-        model: extraction.model,
-        promptVersion: extraction.promptVersion,
-        rulesVersion: RULES_VERSION,
-        extraction,
-      });
+      await repo.completeRun(
+        run._id,
+        result,
+        {
+          stage: PIPELINE_STAGE,
+          model: extraction.model,
+          promptVersion: extraction.promptVersion,
+          rulesVersion: RULES_VERSION,
+          extraction,
+        },
+        normalized,
+      );
       log(
         `run ${id} done: ${result.overallState} (${extraction.model}, ${extraction.quotesVerified}/${extraction.quotesChecked} quotes verified)`,
       );

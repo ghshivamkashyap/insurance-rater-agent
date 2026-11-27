@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import useSWR from "swr";
 import { CitationList } from "@/components/citation";
+import { ClarifyForm } from "@/components/clarify-form";
+import { ANSWER_LABELS, type AnswerKey } from "@/lib/rating/answers";
 import { FactsTable } from "@/components/facts-table";
 import { RunStatusBadge, StateBadge } from "@/components/status-badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -236,6 +238,27 @@ export function RunView({ id }: { id: string }) {
         </Alert>
       )}
 
+      {run.parentRunId && (
+        <Alert>
+          <AlertTitle>Re-rated with reviewer answers</AlertTitle>
+          <AlertDescription>
+            {Object.entries(run.answers ?? {})
+              .map(
+                ([k, v]) =>
+                  `${ANSWER_LABELS[k as AnswerKey] ?? k}: ${String(v)}`,
+              )
+              .join(" · ")}{" "}
+            —{" "}
+            <Link
+              href={`/runs/${run.parentRunId}`}
+              className="underline underline-offset-4"
+            >
+              open the original run
+            </Link>
+          </AlertDescription>
+        </Alert>
+      )}
+
       {result && (
         <>
           <div className="grid gap-4 md:grid-cols-2">
@@ -248,6 +271,14 @@ export function RunView({ id }: { id: string }) {
               policyId={policy?.id ?? null}
             />
           </div>
+
+          {result.clarify && result.clarify.length > 0 && (
+            <ClarifyForm
+              runId={run.id}
+              keys={result.clarify}
+              questions={result.clarifications ?? []}
+            />
+          )}
 
           <Card>
             <CardHeader>

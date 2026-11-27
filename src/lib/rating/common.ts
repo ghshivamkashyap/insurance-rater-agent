@@ -1,5 +1,6 @@
 import type { NormalizedFacts } from "@/lib/extract/normalize";
 import type { Band, CellRef, RuleFileBase } from "@/lib/grids/types";
+import type { AnswerKey, Choices } from "@/lib/rating/answers";
 import type { Citation, Fact, TraceStep } from "@/lib/types";
 
 /**
@@ -12,6 +13,8 @@ export type Draft = Omit<TraceStep, "n">;
 export interface RatingInput {
   n: NormalizedFacts;
   facts: Record<string, Fact>;
+  /** Grid-specific choices supplied by a reviewer (see answers.ts). */
+  choices?: Choices;
 }
 
 export interface Candidate {
@@ -37,6 +40,7 @@ export type Leg =
       citations: Citation[];
       candidates?: Candidate[];
       question?: string;
+      clarify?: AnswerKey[];
     }
   | {
       state: "ambiguous";
@@ -44,6 +48,8 @@ export type Leg =
       citations: Citation[];
       candidates: Candidate[];
       question: string;
+      /** Answers that would let the lookup finish. */
+      clarify?: AnswerKey[];
     }
   | { state: "not_applicable"; reason: string };
 
@@ -186,6 +192,8 @@ export interface UnknownDim {
   /** Plain-language name for the trace, e.g. "the fuel type". */
   name: string;
   question: string;
+  /** The reviewer answer that settles this dimension, if there is one. */
+  answer?: AnswerKey;
   inferred?: { value: string; basis: string };
 }
 
@@ -290,6 +298,9 @@ export function decide(
     citations: [...(ctx.citations ?? []), ...candidates.map((c) => c.citation)],
     candidates,
     question: varying.map((u) => u.question).join(" "),
+    clarify: varying
+      .map((u) => u.answer)
+      .filter((a): a is AnswerKey => Boolean(a)),
   };
 }
 

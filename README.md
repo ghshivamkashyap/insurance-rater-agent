@@ -4,10 +4,10 @@ Upload a motor insurance policy PDF; the app extracts the policy facts, finds th
 the broker commission rate **separately for Own Damage (OD) and Third Party (TP)** — `resolved`, `unsupported` or
 `ambiguous` — with a citation for every fact, mapping and rate and a plain-language decision trace.
 
-> **Status: M3.** Upload → durable storage → Gemini extraction with page-cited quotes → deterministic grid lookup for
+> **Status: M4.** Upload → durable storage → Gemini extraction with page-cited quotes → deterministic grid lookup for
 > OD and TP → result with citations, confidence and decision trace. All four sample policies produce the answers worked
-> out in [`docs/expected-answers.md`](docs/expected-answers.md). Still to come: result-page polish (M4) and final docs
-> and deployment (M5).
+> out in [`docs/expected-answers.md`](docs/expected-answers.md). Ambiguous or refused results can be answered on the
+> run page and re-rated. Still to come: final docs, sample outputs and deployment (M5).
 
 ## Results for the four sample policies
 
@@ -73,6 +73,11 @@ and a question). A component that does not apply (OD on a stand-alone TP policy)
 Overall: ambiguous if any applicable component is ambiguous; otherwise resolved if at least one is resolved; otherwise
 unsupported.
 
+**Answering questions.** An ambiguous or refused result lists the facts that would settle it (e.g. the fuel type, the
+Tata AIG vehicle type, or whether a lapsed policy should count as a continuous renewal). Answers given on the run page
+create a new run — linked to the original, which is kept — with the answered facts marked as reviewer-supplied; the
+policy is re-rated from the grid without calling the AI again.
+
 **Confidence.** Per component: the lowest confidence among the facts the lookup used, × 0.7 if any of their quotes could
 not be verified against the page text, × penalties (0.8 inferred fuel; 0.9 grid period mismatch, vehicle class not
 stated or continuity unchecked; 0.85 assumed cluster meaning). Overall = the weakest applicable component:
@@ -84,6 +89,7 @@ stated or continuity unchecked; 0.85 assumed cluster meaning). Overall = the wea
 | `GET /api/runs` | history, newest first (`?limit=&before=`) |
 | `GET /api/runs/:id` | one run with its full result |
 | `POST /api/runs/:id/retry` | analyse the same stored PDF again |
+| `POST /api/runs/:id/clarify` | re-rate a finished run with reviewer answers (`{ answers: { fuel, cc, tataType, treatLapseAsContinuous, … } }`); no LLM call, returns the new run (201) |
 | `GET /api/files/:policyId` | stream the stored PDF (inline; `#page=N` works) |
 | `GET /api/health` | MongoDB, OCR tools and LLM configuration status |
 

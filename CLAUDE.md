@@ -448,6 +448,13 @@ Commit at the end of each milestone. Run `npm test` and `npm run build` before e
 
 **M4 — Result UI**
 OD/TP cards, facts table with page links + verified badges, trace, explanation, warnings, JSON download, retry, failure states.
+
+> **M4 done.** Reviewer answers: `src/lib/rating/answers.ts` (zod `AnswersSchema`, `applyAnswers` → facts with source
+> "user", Tata choices `tataType` / `treatLapseAsContinuous`), resolvers tag unknown dims with an answer key → results carry
+> `clarify` keys; `POST /api/runs/:id/clarify` re-rates from the run's stored `normalized` facts (no LLM) and stores a done
+> child run (`parentRunId`, `answers`). Run page: rate cells, basis, alternatives, questions, `ClarifyForm`, answered-run
+> banner; history marks answered runs. Prompt v2026-11-28.1 asks for the full product title / vehicle class (fixes the
+> "vehicle class not stated" penalty seen live). 176 tests.
 Follow-ups found in M3: a live Reliance reply had no vehicle class and a policy type without "Private Car" → the
 "vehicle class not stated" penalty dropped confidence to low (0.41) although the rate was right — consider deriving the class
 from the insurer's product title / model segment. Clarification answers (re-rate a run with a user-supplied fact) are not built yet.

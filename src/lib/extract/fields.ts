@@ -8,9 +8,9 @@ export const EXTRACTION_FIELDS = {
   previousInsurer:
     "Insurance company of the PREVIOUS policy (previous insurance / previous policy details).",
   policyType:
-    'Policy type / product title as printed, e.g. "Private Car Comprehensive Policy", "Package Policy", "Liability Only Policy", "Stand-alone Own Damage".',
+    'The FULL product title as printed on the schedule, including the vehicle class words, e.g. "Reliance Private Car Package Policy", "Private Car Comprehensive Policy", "Digit Private Car Liability Only Policy", "Stand-alone Own Damage Policy".',
   vehicleClass:
-    'Vehicle class or line of business if printed, e.g. "Private Car", "Two Wheeler", "Goods Carrying Vehicle". null if not printed.',
+    'Vehicle class / line of business as printed anywhere, including inside the policy title (e.g. "Private Car" in "Private Car Package Policy"), e.g. "Private Car", "Two Wheeler", "Goods Carrying Vehicle". null only if no class is printed at all.',
   vehicleMake: "Vehicle make / manufacturer.",
   vehicleModel:
     "Vehicle model, without the variant when the two are printed separately.",

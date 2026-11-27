@@ -73,6 +73,7 @@ export function resolveReliance(
       candidates: [],
       question:
         "Is this policy new business, or a renewal/rollover of an existing policy?",
+      clarify: ["businessType"],
     });
   }
   steps.push({
@@ -303,6 +304,7 @@ export function resolveReliance(
   const unknown: UnknownDim[] = [
     {
       dim: "fuel",
+      answer: "fuel",
       name: "the fuel type",
       question: "Is the vehicle petrol/bi-fuel or diesel/EV?",
       inferred:
@@ -312,11 +314,13 @@ export function resolveReliance(
     },
     {
       dim: "cc",
+      answer: "cc",
       name: "the engine capacity",
       question: "What is the engine capacity (cc)?",
     },
     {
       dim: "cpa",
+      answer: "paOwnerDriver",
       name: "whether owner-driver PA (CPA) cover is included",
       question:
         "Does the policy include compulsory PA cover for the owner-driver?",

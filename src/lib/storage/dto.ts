@@ -25,6 +25,8 @@ export function toRunDTO(r: RunDoc) {
     attempts: r.attempts,
     autoRetries: r.autoRetries ?? 0,
     retryAt: iso(r.retryAt),
+    parentRunId: r.parentRunId ? r.parentRunId.toHexString() : null,
+    answers: r.answers ?? null,
     result: r.result,
     meta: {
       ...r.meta,
@@ -64,6 +66,7 @@ export function toRunSummary(r: RunDoc) {
     status: r.status,
     error: r.error,
     retryAt: iso(r.retryAt),
+    parentRunId: r.parentRunId ? r.parentRunId.toHexString() : null,
     insurer: insurer?.raw ?? (insurer?.value as string | undefined) ?? null,
     policyType: policyType
       ? (POLICY_TYPE_LABEL[policyType] ?? policyType)

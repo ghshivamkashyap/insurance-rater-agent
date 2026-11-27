@@ -6,6 +6,7 @@ import {
   type ExtractionSummary,
 } from "@/lib/extract";
 import { GeminiExtractor } from "@/lib/extract/gemini";
+import type { NormalizedFacts } from "@/lib/extract/normalize";
 import { ocrAvailable, ocrPdfPages } from "@/lib/ocr";
 import { rate, RULES_VERSION } from "@/lib/rating";
 import type { AnalysisResult, TraceStep } from "@/lib/types";
@@ -27,6 +28,8 @@ export interface AnalyzeOutput {
   result: AnalysisResult;
   pageCount: number;
   extraction: ExtractionSummary;
+  /** Kept on the run so reviewer answers can re-rate it later without calling the LLM again. */
+  normalized: NormalizedFacts;
 }
 
 export async function analyzePolicy(
@@ -43,6 +46,7 @@ export async function analyzePolicy(
   return {
     pageCount: ex.pageCount,
     extraction: ex.summary,
+    normalized: ex.normalized,
     result: {
       overallState: r.overallState,
       insurerGrid: r.insurerGrid,
@@ -53,6 +57,7 @@ export async function analyzePolicy(
       warnings: [...ex.warnings, ...r.warnings],
       confidence: r.confidence,
       clarifications: r.clarifications,
+      clarify: r.clarify,
     },
   };
 }
