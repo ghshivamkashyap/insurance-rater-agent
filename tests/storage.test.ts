@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { MongoClient, ObjectId } from "mongodb";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { MAX_ATTEMPTS, Repository } from "@/lib/storage/repository";
+import { MAX_INTERRUPTIONS, Repository } from "@/lib/storage/repository";
 import type { AnalysisResult } from "@/lib/types";
 import { samplePolicy } from "./helpers";
 
@@ -44,6 +44,7 @@ const fakeResult = (): AnalysisResult => ({
       status: "found",
       confidence: 1,
       citation: null,
+      source: "extracted",
     },
   },
   components: {
@@ -190,7 +191,7 @@ describe("runs", () => {
     expect(failed?.error).toBe("The PDF is password-protected.");
   });
 
-  it("requeues runs interrupted by a restart, but gives up after MAX_ATTEMPTS", async () => {
+  it("requeues runs interrupted by a restart, but gives up after MAX_INTERRUPTIONS", async () => {
     const repo = await freshRepo();
     const { policy } = await repo.savePolicy(
       "p.pdf",
@@ -200,15 +201,46 @@ describe("runs", () => {
     const b = await repo.createRun(policy);
     await repo.claimNextQueued();
     await repo.claimNextQueued();
+    // b has already been interrupted MAX_INTERRUPTIONS - 1 times; this restart is the last straw.
     await repo.runs.updateOne(
       { _id: b._id },
-      { $set: { attempts: MAX_ATTEMPTS } },
+      { $set: { interruptions: MAX_INTERRUPTIONS - 1 } },
     );
 
     const res = await repo.requeueInterrupted();
     expect(res).toEqual({ requeued: 1, failed: 1 });
-    expect((await repo.getRun(a._id))?.status).toBe("queued");
+    const ra = await repo.getRun(a._id);
+    expect(ra?.status).toBe("queued");
+    expect(ra?.interruptions).toBe(1);
     expect((await repo.getRun(b._id))?.status).toBe("failed");
+  });
+
+  it("defers a run (AI service busy) and only hands it out again once retryAt has passed", async () => {
+    const repo = await freshRepo();
+    const { policy } = await repo.savePolicy(
+      "p.pdf",
+      samplePolicy("pvt-car-satp-go-digit"),
+    );
+    const run = await repo.createRun(policy);
+    await repo.claimNextQueued();
+    await repo.deferRun(run._id, new Date(Date.now() + 60_000), "busy", {
+      attempts: [],
+    });
+
+    const waiting = await repo.getRun(run._id);
+    expect(waiting?.status).toBe("queued");
+    expect(waiting?.autoRetries).toBe(1);
+    expect(waiting?.error).toBe("busy");
+    expect(await repo.claimNextQueued()).toBeNull(); // not due yet
+
+    await repo.runs.updateOne(
+      { _id: run._id },
+      { $set: { retryAt: new Date(Date.now() - 1_000) } },
+    );
+    const again = await repo.claimNextQueued();
+    expect(again?._id.equals(run._id)).toBe(true);
+    expect(again?.retryAt).toBeNull();
+    expect(again?.attempts).toBe(2);
   });
 
   it("fails runs stuck in processing past the stale threshold only", async () => {

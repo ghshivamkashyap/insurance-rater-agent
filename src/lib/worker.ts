@@ -1,7 +1,11 @@
 import { getRepository } from "@/lib/db";
 import { describeFailure } from "@/lib/errors";
-import { analyzePolicy, PIPELINE_INFO } from "@/lib/pipeline";
+import { ServiceBusyError } from "@/lib/extract/gemini";
+import { analyzePolicy, PIPELINE_STAGE, RULES_VERSION } from "@/lib/pipeline";
 import type { Repository, RunDoc } from "@/lib/storage/repository";
+
+/** When the AI service is busy, retry the run automatically after these delays, then give up. */
+export const AUTO_RETRY_DELAYS_MIN = [3, 10, 20];
 
 /** A single job may not run longer than this (Gemini on a 15-page scan with retries can take minutes). */
 export const JOB_TIMEOUT_MS = 8 * 60_000;
@@ -76,15 +80,47 @@ class Worker {
       if (!policy)
         throw new Error(`policy ${run.policyId.toHexString()} not found`);
       const pdf = await repo.readPdf(policy);
-      const { result, pageCount } = await withTimeout(
+      const { result, pageCount, extraction } = await withTimeout(
         analyzePolicy({ pdf, filename: policy.filename }),
         JOB_TIMEOUT_MS,
       );
       if (policy.pageCount == null)
         await repo.setPageCount(policy._id, pageCount);
-      await repo.completeRun(run._id, result, PIPELINE_INFO);
-      log(`run ${id} done: ${result.overallState}`);
+      await repo.completeRun(run._id, result, {
+        stage: PIPELINE_STAGE,
+        model: extraction.model,
+        promptVersion: extraction.promptVersion,
+        rulesVersion: RULES_VERSION,
+        extraction,
+      });
+      log(`run ${id} done: ${result.overallState} (${extraction.model}, ${extraction.quotesVerified}/${extraction.quotesChecked} quotes verified)`);
     } catch (err) {
+      if (err instanceof ServiceBusyError) {
+        const delayMin = AUTO_RETRY_DELAYS_MIN[run.autoRetries ?? 0];
+        const attempts = { attempts: err.attempts };
+        if (delayMin != null) {
+          const retryAt = new Date(Date.now() + delayMin * 60_000);
+          log(`run ${id}: AI service busy, retry #${(run.autoRetries ?? 0) + 1} at ${retryAt.toISOString()}`);
+          await repo
+            .deferRun(
+              run._id,
+              retryAt,
+              `The AI extraction service (Gemini) is busy. Retrying automatically in ${delayMin} minutes.`,
+              attempts,
+            )
+            .catch((e) => log(`could not defer run ${id}: ${e}`));
+          return;
+        }
+        log(`run ${id}: AI service still busy after ${AUTO_RETRY_DELAYS_MIN.length} automatic retries`);
+        await repo
+          .failRun(
+            run._id,
+            "The AI extraction service (Gemini) stayed busy through several automatic retries. Use \"Re-run\" later.",
+            attempts,
+          )
+          .catch((e) => log(`could not mark run ${id} failed: ${e}`));
+        return;
+      }
       log(`run ${id} failed: ${(err as Error).stack ?? err}`);
       await repo
         .failRun(run._id, describeFailure(err))

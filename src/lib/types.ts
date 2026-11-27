@@ -37,12 +37,22 @@ export type Citation =
 
 export type FactStatus = "found" | "not_found" | "uncertain";
 
+/**
+ * extracted = read from the policy (has a policy citation); derived = computed deterministically from
+ * other facts (see `derivedFrom`); user = supplied by a reviewer.
+ */
+export type FactSource = "extracted" | "derived" | "user";
+
 export interface Fact<T = unknown> {
+  /** Normalised value (e.g. "HR26", 35, "2026-03-29"). */
   value: T | null;
+  /** Text as printed on the policy (extracted facts) or a readable description (derived facts). */
   raw: string | null;
   status: FactStatus;
   confidence: number;
   citation: Citation | null;
+  source: FactSource;
+  derivedFrom?: string[];
   note?: string;
 }
 

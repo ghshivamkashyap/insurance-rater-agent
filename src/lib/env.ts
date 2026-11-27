@@ -16,6 +16,23 @@ const EnvSchema = z.object({
   ),
   GEMINI_API_KEY: optional,
   GEMINI_MODEL: optional,
+  /** Comma-separated models tried, in order, when GEMINI_MODEL is overloaded or rejects the request. */
+  GEMINI_FALLBACK_MODELS: z.preprocess(
+    (v) => (v === "" || v == null ? "gemini-3.8-flash,gemini-3.5-flash-lite" : v),
+    z
+      .string()
+      .transform((s) =>
+        s
+          .split(",")
+          .map((m) => m.trim())
+          .filter(Boolean),
+      ),
+  ),
+  /** Thinking level for Gemini 3.x models ("default" = model's own setting). */
+  GEMINI_THINKING_LEVEL: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.enum(["MINIMAL", "LOW", "MEDIUM", "HIGH", "default"]).default("LOW"),
+  ),
   MAX_UPLOAD_MB: z.preprocess(
     (v) => (v === "" ? undefined : v),
     z.coerce.number().positive().default(25),

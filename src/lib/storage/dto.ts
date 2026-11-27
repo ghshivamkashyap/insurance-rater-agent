@@ -23,6 +23,8 @@ export function toRunDTO(r: RunDoc) {
     status: r.status,
     error: r.error,
     attempts: r.attempts,
+    autoRetries: r.autoRetries ?? 0,
+    retryAt: iso(r.retryAt),
     result: r.result,
     meta: {
       ...r.meta,
@@ -36,6 +38,12 @@ export function toRunDTO(r: RunDoc) {
 
 export type RunDTO = ReturnType<typeof toRunDTO>;
 
+const POLICY_TYPE_LABEL: Record<string, string> = {
+  COMPREHENSIVE: "Comprehensive",
+  SATP: "Stand-alone TP",
+  SAOD: "Stand-alone OD",
+};
+
 /** Compact row for the history table. */
 export function toRunSummary(r: RunDoc) {
   const res = r.result;
@@ -47,14 +55,17 @@ export function toRunSummary(r: RunDoc) {
           ratePercent: res.components[c].ratePercent,
         }
       : null;
+  const insurer = res?.facts?.insurer;
+  const policyType = res?.facts?.policyType?.value as string | undefined;
   return {
     id: r._id.toHexString(),
     policyId: r.policyId.toHexString(),
     filename: r.filename,
     status: r.status,
     error: r.error,
-    insurer: (res?.facts?.insurer?.value as string | undefined) ?? null,
-    policyType: (res?.facts?.policyType?.value as string | undefined) ?? null,
+    retryAt: iso(r.retryAt),
+    insurer: insurer?.raw ?? (insurer?.value as string | undefined) ?? null,
+    policyType: policyType ? (POLICY_TYPE_LABEL[policyType] ?? policyType) : null,
     overallState: res?.overallState ?? null,
     od: component("OD"),
     tp: component("TP"),

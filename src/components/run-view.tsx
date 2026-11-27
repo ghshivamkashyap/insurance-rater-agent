@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import useSWR from "swr";
+import { FactsTable } from "@/components/facts-table";
 import { RunStatusBadge, StateBadge } from "@/components/status-badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -157,11 +158,16 @@ export function RunView({ id }: { id: string }) {
       {active && (
         <Alert>
           <AlertTitle>
-            {run.status === "queued"
-              ? "Waiting in the queue…"
-              : "Analysing the policy…"}
+            {run.status === "queued" && run.retryAt
+              ? `Waiting to retry at ${new Date(run.retryAt).toLocaleTimeString()}…`
+              : run.status === "queued"
+                ? "Waiting in the queue…"
+                : "Analysing the policy…"}
           </AlertTitle>
           <AlertDescription>
+            {run.status === "queued" && run.retryAt && run.error
+              ? `${run.error} `
+              : null}
             Reading a scanned policy can take a few minutes. You can leave this
             page — the result is saved and will appear in the history.
           </AlertDescription>
@@ -197,6 +203,20 @@ export function RunView({ id }: { id: string }) {
               )}
             </CardContent>
           </Card>
+
+          {Object.keys(result.facts).length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Policy facts</CardTitle>
+                <CardDescription>
+                  What was read from the policy (with page and quote) and what was derived from it.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <FactsTable facts={result.facts} policyId={policy?.id ?? null} />
+              </CardContent>
+            </Card>
+          )}
 
           <Card>
             <CardHeader>

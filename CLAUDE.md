@@ -19,6 +19,12 @@
 **There is no verification summary and no sample output JSON in the bundle.** Expected answers must be derived by hand
 from the grid files in M0 (with exact cell/page citations) and written to `docs/expected-answers.md`.
 
+### Purpose
+The user's **own project**, intended to be reusable for document processing at their organisation — **not** a job
+application, even though `challenge.md` is written as one. The challenge bundle is the starting spec and test data.
+For real organisational use expect: real customer PII (data-handling approval for Gemini/Atlas), access control,
+monthly grid updates / more insurers, and reuse of the pattern for other document types.
+
 ### What we are building
 A web app where a user uploads a **motor insurance policy PDF**, and the app:
 1. Extracts the policy facts (with page citations and uncertainty).
@@ -496,3 +502,10 @@ On the live URL, test at least one PDF that is **not** in the samples, one non-m
   per PDF. Reliance (10.4 MB) and every `gemini-3.8-flash` call failed with **HTTP 503 "high demand"** even after 5
   retries over ~4 min. Design M2 for overload: backoff, model fallback chain, OCR-only fallback.
 - Windows dev box has no Docker / tesseract / pdftoppm; `/api/health` locally shows `ocr: false` — expected.
+- **Gemini free tier (the user's current key): 20 requests / day / project / model** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`),
+  reset ≈ midnight Pacific. `gemini-3.7-flash` and `gemini-flash-latest` count against the **`gemini-3.8-flash`** quota.
+  **`gemini-2.5-flash` is retired for new users (HTTP 404).** Every retry costs quota → a quota 429 is never retried
+  (`outcome: "quota"`), only "high demand" 503s are. Be frugal with live test runs (`npm run extract:samples -- --only digit`).
+  For real organisational use a **billing-enabled** key is needed (capacity, and paid-tier data is not used by Google for
+  training — relevant for customer PII).
+- `.env.local` has `GEMINI_MODEL=` (empty) → treated as unset (default `gemini-3.5-flash`); scripts must use `||`, not `??`.

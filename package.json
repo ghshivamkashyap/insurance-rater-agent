@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "postbuild": "node scripts/copy-standalone-assets.mjs"
+    "postbuild": "node scripts/copy-standalone-assets.mjs",
+    "extract:samples": "tsx scripts/extract-samples.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

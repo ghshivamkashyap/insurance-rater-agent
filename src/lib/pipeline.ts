@@ -1,88 +1,100 @@
-import { getDocumentProxy } from "unpdf";
+import { getEnv } from "@/lib/env";
 import { UserFacingError } from "@/lib/errors";
-import type { AnalysisResult, ComponentResult } from "@/lib/types";
+import { extractPolicyFacts, type ExtractDeps, type ExtractionSummary } from "@/lib/extract";
+import { GeminiExtractor } from "@/lib/extract/gemini";
+import { describePolicyType } from "@/lib/extract/normalize";
+import type { PolicyType } from "@/lib/extract/parse";
+import { ocrAvailable, ocrPdfPages } from "@/lib/ocr";
+import type { AnalysisResult, ComponentResult, TraceStep } from "@/lib/types";
 
 /**
- * PDF → AnalysisResult. M1 placeholder: it proves the PDF is stored, readable and processed in the
- * background, and returns an explicit "not implemented yet" result. M2 adds extraction, M3 rating.
+ * PDF → AnalysisResult. M2: facts are extracted, verified and normalised; the grid lookup (M3) is not
+ * implemented yet, so OD/TP show applicability but no rate.
  */
-export const PIPELINE_INFO = {
-  stage: "m1-placeholder",
-  model: null,
-  promptVersion: null,
-  rulesVersion: null,
-} as const;
+export const PIPELINE_STAGE = "m2-extraction";
+export const RULES_VERSION = null;
 
 export interface AnalyzeInput {
   pdf: Buffer;
   filename: string;
 }
 
-export async function analyzePolicy({
-  pdf,
-}: AnalyzeInput): Promise<{ result: AnalysisResult; pageCount: number }> {
-  const pageCount = await countPages(pdf);
+export interface AnalyzeOutput {
+  result: AnalysisResult;
+  pageCount: number;
+  extraction: ExtractionSummary;
+}
 
-  const notYet = (component: "OD" | "TP"): ComponentResult => ({
-    component,
-    applicability: "unknown",
-    state: "unsupported",
-    ratePercent: null,
-    rateCitation: null,
-    reason: "The rating engine is not implemented yet (placeholder result).",
-    confidence: 0,
-  });
+export async function analyzePolicy({ pdf }: AnalyzeInput, deps?: ExtractDeps): Promise<AnalyzeOutput> {
+  const ex = await extractPolicyFacts(pdf, deps ?? (await defaultDeps()));
+
+  const components = {
+    OD: pending("OD", applicability("OD", ex.normalized.policyType)),
+    TP: pending("TP", applicability("TP", ex.normalized.policyType)),
+  };
+  const drafts = [
+    ...ex.steps,
+    {
+      kind: "stop" as const,
+      description: ex.normalized.policyType
+        ? `Policy is ${describePolicyType(ex.normalized.policyType)}. The commission-grid lookup is not implemented yet, so no rate is returned.`
+        : "The policy type could not be determined, and the commission-grid lookup is not implemented yet.",
+      citations: [],
+    },
+  ];
+  const trace: TraceStep[] = drafts.map((d, i) => ({ n: i + 1, ...d }));
 
   return {
-    pageCount,
+    pageCount: ex.pageCount,
+    extraction: ex.summary,
     result: {
       overallState: "unsupported",
       insurerGrid: null,
-      facts: {},
-      components: { OD: notYet("OD"), TP: notYet("TP") },
-      trace: [
-        {
-          n: 1,
-          kind: "extract",
-          description: `Stored the PDF and opened it: ${pageCount} page(s).`,
-          citations: [],
-        },
-        {
-          n: 2,
-          kind: "stop",
-          description:
-            "Fact extraction and grid lookup are not implemented yet, so no rate is returned.",
-          citations: [],
-        },
-      ],
-      explanation:
-        "Placeholder result: the upload, storage and background processing work; the analysis engine is still being built.",
-      warnings: [
-        "Placeholder result — the analysis engine is not implemented yet.",
-      ],
+      facts: ex.facts,
+      components,
+      trace,
+      explanation: `Extracted ${ex.summary.quotesChecked} facts from the policy with ${ex.summary.model}; ${ex.summary.quotesVerified} of their quotes were confirmed in the page text. Rate lookup is not implemented yet.`,
+      warnings: ["Facts only — the commission-grid lookup is not implemented yet.", ...ex.warnings],
     },
   };
 }
 
-/** Opens the PDF with pdf.js; turns unreadable / encrypted / empty files into clear user-facing errors. */
-async function countPages(pdf: Buffer): Promise<number> {
-  let doc: Awaited<ReturnType<typeof getDocumentProxy>> | undefined;
-  try {
-    doc = await getDocumentProxy(new Uint8Array(pdf));
-    if (doc.numPages < 1) throw new UserFacingError("The PDF has no pages.");
-    return doc.numPages;
-  } catch (err) {
-    if (err instanceof UserFacingError) throw err;
-    const name = (err as { name?: string })?.name ?? "";
-    if (name === "PasswordException")
-      throw new UserFacingError(
-        "The PDF is password-protected. Upload an unlocked copy.",
-      );
-    throw new UserFacingError(
-      "The file could not be read as a PDF (it may be corrupted).",
-    );
-  } finally {
-    // pdf.js: release worker/memory via the loading task (PDFDocumentProxy has no destroy() in this version).
-    await doc?.loadingTask.destroy().catch(() => undefined);
+function applicability(c: "OD" | "TP", t: PolicyType | null): ComponentResult["applicability"] {
+  if (!t) return "unknown";
+  if (t === "SATP") return c === "OD" ? "not_applicable" : "applicable";
+  if (t === "SAOD") return c === "TP" ? "not_applicable" : "applicable";
+  return "applicable";
+}
+
+function pending(component: "OD" | "TP", app: ComponentResult["applicability"]): ComponentResult {
+  return {
+    component,
+    applicability: app,
+    state: "unsupported",
+    ratePercent: null,
+    rateCitation: null,
+    reason:
+      app === "not_applicable"
+        ? component === "OD"
+          ? "Not applicable: stand-alone third-party policy (no own-damage cover)."
+          : "Not applicable: stand-alone own-damage policy (no third-party cover)."
+        : "The commission-grid lookup is not implemented yet.",
+    confidence: 0,
+  };
+}
+
+/** Production dependencies from the environment: Gemini with fallbacks; OCR when the tools are installed. */
+async function defaultDeps(): Promise<ExtractDeps> {
+  const env = getEnv();
+  if (!env.GEMINI_API_KEY) {
+    throw new UserFacingError("AI extraction is not configured on this server (GEMINI_API_KEY is missing).");
   }
+  const models = [env.GEMINI_MODEL ?? "gemini-3.5-flash", ...env.GEMINI_FALLBACK_MODELS].filter(
+    (m, i, all) => all.indexOf(m) === i,
+  );
+  const tools = await ocrAvailable();
+  return {
+    llm: new GeminiExtractor({ apiKey: env.GEMINI_API_KEY, models, thinkingLevel: env.GEMINI_THINKING_LEVEL }),
+    ocr: tools.tesseract && tools.pdftoppm ? (buf, pages) => ocrPdfPages(buf, pages) : null,
+  };
 }

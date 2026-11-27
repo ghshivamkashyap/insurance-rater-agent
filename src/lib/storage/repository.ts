@@ -19,8 +19,8 @@ import type { AnalysisResult, RunStatus } from "@/lib/types";
  */
 
 export const PDF_BUCKET = "pdfs";
-/** A run interrupted this many times (e.g. by restarts) is failed instead of requeued. */
-export const MAX_ATTEMPTS = 3;
+/** A run interrupted this many times (server restarts mid-run) is failed instead of requeued. */
+export const MAX_INTERRUPTIONS = 3;
 
 export interface PolicyDoc {
   _id: ObjectId;
@@ -40,6 +40,8 @@ export interface RunMeta {
   startedAt: Date | null;
   finishedAt: Date | null;
   durationMs: number | null;
+  /** Extraction details (model attempts, OCR pages, quote verification counts). */
+  extraction?: unknown;
 }
 
 export interface RunDoc {
@@ -48,8 +50,16 @@ export interface RunDoc {
   /** Denormalised from the policy so the history list needs no join. */
   filename: string;
   status: RunStatus;
+  /** For failed runs: why. For queued runs waiting on `retryAt`: why they are waiting. */
   error: string | null;
+  /** Times a worker has claimed this run. */
   attempts: number;
+  /** Times a server restart interrupted this run while processing. */
+  interruptions: number;
+  /** Automatic retries scheduled because the AI service was busy. */
+  autoRetries: number;
+  /** A queued run is not picked up before this time (automatic retry back-off). */
+  retryAt: Date | null;
   result: AnalysisResult | null;
   meta: RunMeta;
   createdAt: Date;
@@ -175,6 +185,9 @@ export class Repository {
       status: "queued",
       error: null,
       attempts: 0,
+      interruptions: 0,
+      autoRetries: 0,
+      retryAt: null,
       result: null,
       meta: emptyMeta(),
       createdAt: now,
@@ -205,16 +218,49 @@ export class Repository {
       .toArray();
   }
 
-  /** Atomically takes the oldest queued run and marks it processing (safe with several workers). */
+  /**
+   * Atomically takes the oldest queued run that is due (no `retryAt`, or `retryAt` in the past) and
+   * marks it processing — safe with several workers.
+   */
   claimNextQueued(): Promise<RunDoc | null> {
     const now = new Date();
     return this.runs.findOneAndUpdate(
-      { status: "queued" },
       {
-        $set: { status: "processing", "meta.startedAt": now, updatedAt: now },
+        status: "queued",
+        $or: [{ retryAt: null }, { retryAt: { $exists: false } }, { retryAt: { $lte: now } }],
+      },
+      {
+        $set: {
+          status: "processing",
+          "meta.startedAt": now,
+          retryAt: null,
+          updatedAt: now,
+        },
         $inc: { attempts: 1 },
       },
       { sort: { createdAt: 1 }, returnDocument: "after" },
+    );
+  }
+
+  /**
+   * Puts a processing run back in the queue to be retried at `retryAt` (the AI service was busy).
+   * `reason` is shown to the user while the run waits.
+   */
+  async deferRun(id: ObjectId, retryAt: Date, reason: string, extraction?: unknown): Promise<void> {
+    const now = new Date();
+    await this.runs.updateOne(
+      { _id: id },
+      {
+        $set: {
+          status: "queued",
+          retryAt,
+          error: reason,
+          "meta.startedAt": null,
+          ...(extraction !== undefined ? { "meta.extraction": extraction } : {}),
+          updatedAt: now,
+        },
+        $inc: { autoRetries: 1 },
+      },
     );
   }
 
@@ -249,7 +295,7 @@ export class Repository {
     );
   }
 
-  async failRun(id: ObjectId, error: string): Promise<void> {
+  async failRun(id: ObjectId, error: string, extraction?: unknown): Promise<void> {
     const now = new Date();
     await this.runs.updateOne(
       { _id: id },
@@ -257,7 +303,9 @@ export class Repository {
         $set: {
           status: "failed",
           error,
+          retryAt: null,
           "meta.finishedAt": now,
+          ...(extraction !== undefined ? { "meta.extraction": extraction } : {}),
           updatedAt: now,
         },
       },
@@ -272,18 +320,22 @@ export class Repository {
   async requeueInterrupted(): Promise<{ requeued: number; failed: number }> {
     const now = new Date();
     const failed = await this.runs.updateMany(
-      { status: "processing", attempts: { $gte: MAX_ATTEMPTS } },
+      { status: "processing", interruptions: { $gte: MAX_INTERRUPTIONS - 1 } },
       {
         $set: {
           status: "failed",
-          error: `Analysis was interrupted ${MAX_ATTEMPTS} times (server restarts). Use "Re-run" to try again.`,
+          error: `Analysis was interrupted ${MAX_INTERRUPTIONS} times (server restarts). Use "Re-run" to try again.`,
           updatedAt: now,
         },
+        $inc: { interruptions: 1 },
       },
     );
     const requeued = await this.runs.updateMany(
       { status: "processing" },
-      { $set: { status: "queued", updatedAt: now } },
+      {
+        $set: { status: "queued", retryAt: null, updatedAt: now },
+        $inc: { interruptions: 1 },
+      },
     );
     return { requeued: requeued.modifiedCount, failed: failed.modifiedCount };
   }
