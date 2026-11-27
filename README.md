@@ -18,7 +18,7 @@ the broker commission rate **separately for Own Damage (OD) and Third Party (TP)
 | Reliance comprehensive | **17.5%** — C11 22.5 − 5 (H3: < 1000 cc); fuel inferred petrol | **0%** — H2: payout on OD premium only | resolved |
 | Tata AIG stand-alone TP | not applicable | unsupported — 578 days without cover; no bucket for lapsed business (nearest row V511 = 38% shown, not used) | unsupported |
 
-- **Live app:** _added after the first Render deploy_
+- **Live app:** https://insurance-rater-agent-h3oc.onrender.com (Render free tier — the first request after ~15 min idle takes about a minute to wake the server; `/api/health` shows status and the deployed commit)
 - **Challenge brief:** [`data/reference/challenge.md`](data/reference/challenge.md)
 
 ## Where uploads and analyses are stored, and why history survives

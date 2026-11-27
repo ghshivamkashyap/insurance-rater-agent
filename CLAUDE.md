@@ -412,7 +412,7 @@ Commit at the end of each milestone. Run `npm test` and `npm run build` before e
 
 > **M0 done** (commit b2f82b2). **M1 code done and verified locally** against Atlas (13 tests, typecheck, lint, build
 > without secrets, production server smoke test: upload incl. 10.4 MB, 415/400/404 paths, dedupe, corrupted PDF → clear
-> failure, GridFS stream byte-identical, retry). Pending: first Render deploy + live persistence check (user action).
+> failure, GridFS stream byte-identical, retry). **Deployed 2026-11-28: https://insurance-rater-agent-h3oc.onrender.com** (Render free, Docker). Live-verified: health (Mongo, OCR, LLM), 4 samples correct, non-sample HDFC policy → 19.5%, ICICI → no grid, rental agreement → not a motor policy, corrupted PDF and .txt rejected, history (24 runs) survived a redeploy.
 
 **M2 — Extraction**
 - Page text: unpdf text layer; OCR (pdftoppm 300 dpi + tesseract) for pages without text; graceful when OCR is missing.
@@ -533,6 +533,9 @@ On the live URL, test at least one PDF that is **not** in the samples, one non-m
   (read Digit's faint `UP78FZ1372`; returned fuel = null for HDFC — no invention; only error HDFC NCB 25% vs 35%), 65–182 s
   per PDF. Reliance (10.4 MB) and every `gemini-3.8-flash` call failed with **HTTP 503 "high demand"** even after 5
   retries over ~4 min. Design M2 for overload: backoff, model fallback chain, OCR-only fallback.
+- **Render free tier OCR:** ~0.1 CPU — tesseract at 200 dpi with default threads timed out (>90 s/page). Now single-threaded
+  (OMP_THREAD_LIMIT=1), 150 dpi, LSTM, 120 s/page in a 240 s budget, max 4 most-cited pages → Digit sample 31 s, 20/22 quotes verified.
+- The Docker build type-checks `scripts/` and `tests/`; do not exclude `tests/` in `.dockerignore`.
 - Windows dev box has no Docker / tesseract / pdftoppm; `/api/health` locally shows `ocr: false` — expected.
 - **Gemini free tier (the user's current key): 20 requests / day / project / model** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`),
   reset ≈ midnight Pacific. `gemini-3.7-flash` and `gemini-flash-latest` count against the **`gemini-3.8-flash`** quota.
