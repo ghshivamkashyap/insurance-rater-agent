@@ -1,0 +1,1416 @@
+{
+ "insurerId": "HDFC_ERGO",
+ "insurerName": "HDFC ERGO General Insurance",
+ "converterVersion": "1",
+ "source": {
+  "file": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+  "sha256": "d0900bf67631151ac5a9b398402279a56e5bc75a13659de6f294a3b298712bf9"
+ },
+ "scope": {
+  "policyTypes": [
+   "COMPREHENSIVE",
+   "SAOD"
+  ],
+  "vehicleClasses": [
+   "PRIVATE_CAR"
+  ],
+  "notes": "Private car OD rates only: Package (comprehensive) and SAOD columns. No TP / SATP rate is published anywhere in the file."
+ },
+ "validity": {
+  "text": "Effective from 1st Feb'25",
+  "from": "2025-02-01",
+  "to": null,
+  "ref": {
+   "page": 1,
+   "row": "Effective from 1st Feb'25"
+  }
+ },
+ "mappings": {
+  "zones": [
+   {
+    "state": "ASSAM",
+    "label": "Rest of Assam",
+    "kind": "rest",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "ASSAM",
+    "label": "Nagaon",
+    "kind": "place",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "ASSAM",
+    "label": "KAMRUP",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "BIHAR",
+    "label": "Bihar",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "JHARKHAND",
+    "label": "Jharkhand",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "WEST BENGAL",
+    "label": "West Bengal",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Arunachal Pradesh",
+    "label": "Arunachal Pradesh",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Chhattisgarh",
+    "label": "Chhattisgarh",
+    "kind": "state",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "Manipur",
+    "label": "Manipur",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Meghalaya",
+    "label": "Meghalaya",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Mizoram",
+    "label": "Mizoram",
+    "kind": "state",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "Nagaland",
+    "label": "Nagaland",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Odisha",
+    "label": "Odisha",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Sikkim",
+    "label": "Sikkim",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Tripura",
+    "label": "Tripura",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "ANDHRA PRADESH",
+    "label": "ANDHRA PRADESH",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "KARNATAKA",
+    "label": "BANGALORE",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "KARNATAKA",
+    "label": "Rest of Karnataka",
+    "kind": "rest",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "TAMIL NADU",
+    "label": "ANDAMANS",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "TAMIL NADU",
+    "label": "Rest of Tamil Nadu",
+    "kind": "rest",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "Kerala",
+    "label": "Kerala",
+    "kind": "state",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "Telangana",
+    "label": "Telangana",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "GOA",
+    "label": "GOA",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "GUJARAT",
+    "label": "AHMEDABAD",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "GUJARAT",
+    "label": "Rest of Gujarat",
+    "kind": "rest",
+    "zone": 2,
+    "page": 1
+   },
+   {
+    "state": "GUJARAT",
+    "label": "DADRA & NAGAR HAVELI",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "GUJARAT",
+    "label": "DAMAN",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "GUJARAT",
+    "label": "VADODARA",
+    "kind": "place",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "MAHARASHTRA",
+    "label": "Maharashtra",
+    "kind": "state",
+    "zone": 1,
+    "page": 1
+   },
+   {
+    "state": "Haryana",
+    "label": "Haryana",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Himachal Pradesh",
+    "label": "Himachal Pradesh",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Punjab",
+    "label": "Punjab",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Uttar Pradesh",
+    "label": "Uttar Pradesh",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Uttarakhand",
+    "label": "Uttarakhand",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "J&K",
+    "label": "J&K",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "NCR",
+    "label": "NCR",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Delhi",
+    "label": "Delhi",
+    "kind": "state",
+    "zone": 1,
+    "page": 2
+   },
+   {
+    "state": "Chandigarh",
+    "label": "Chandigarh",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Madhya Pradesh",
+    "label": "Madhya Pradesh",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   },
+   {
+    "state": "Rajasthan",
+    "label": "Rajasthan",
+    "kind": "state",
+    "zone": 2,
+    "page": 2
+   }
+  ]
+ },
+ "rates": [
+  {
+   "zone": 1,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 17.5,
+   "page": 1,
+   "row": "Zone 1 · <10k",
+   "printed": "17.50%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 17.5,
+   "page": 1,
+   "row": "Zone 1 · <10k",
+   "printed": "17.50%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 11,
+   "page": 1,
+   "row": "Zone 1 · <10k",
+   "printed": "11.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 17.5,
+   "page": 1,
+   "row": "Zone 1 · <10k",
+   "printed": "17.50%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 1 · <10k",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 11,
+   "page": 1,
+   "row": "Zone 1 · <10k",
+   "printed": "11.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 19.5,
+   "page": 1,
+   "row": "Zone 1 · >10-50k",
+   "printed": "19.50%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 19.5,
+   "page": 1,
+   "row": "Zone 1 · >10-50k",
+   "printed": "19.50%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 12,
+   "page": 1,
+   "row": "Zone 1 · >10-50k",
+   "printed": "12.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 19.5,
+   "page": 1,
+   "row": "Zone 1 · >10-50k",
+   "printed": "19.50%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 16,
+   "page": 1,
+   "row": "Zone 1 · >10-50k",
+   "printed": "16.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 12,
+   "page": 1,
+   "row": "Zone 1 · >10-50k",
+   "printed": "12.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 21,
+   "page": 1,
+   "row": "Zone 1 · >50k-1L",
+   "printed": "21.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 21,
+   "page": 1,
+   "row": "Zone 1 · >50k-1L",
+   "printed": "21.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 13,
+   "page": 1,
+   "row": "Zone 1 · >50k-1L",
+   "printed": "13.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 21,
+   "page": 1,
+   "row": "Zone 1 · >50k-1L",
+   "printed": "21.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 17,
+   "page": 1,
+   "row": "Zone 1 · >50k-1L",
+   "printed": "17.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 13,
+   "page": 1,
+   "row": "Zone 1 · >50k-1L",
+   "printed": "13.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 23,
+   "page": 1,
+   "row": "Zone 1 · >1L-2L",
+   "printed": "23.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 23,
+   "page": 1,
+   "row": "Zone 1 · >1L-2L",
+   "printed": "23.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 14,
+   "page": 1,
+   "row": "Zone 1 · >1L-2L",
+   "printed": "14.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 23,
+   "page": 1,
+   "row": "Zone 1 · >1L-2L",
+   "printed": "23.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 18,
+   "page": 1,
+   "row": "Zone 1 · >1L-2L",
+   "printed": "18.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 14,
+   "page": 1,
+   "row": "Zone 1 · >1L-2L",
+   "printed": "14.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 25,
+   "page": 1,
+   "row": "Zone 1 · >2L",
+   "printed": "25.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 25,
+   "page": 1,
+   "row": "Zone 1 · >2L",
+   "printed": "25.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 1 · >2L",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 25,
+   "page": 1,
+   "row": "Zone 1 · >2L",
+   "printed": "25.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 20,
+   "page": 1,
+   "row": "Zone 1 · >2L",
+   "printed": "20.00%"
+  },
+  {
+   "zone": 1,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 1 · >2L",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 2 · <10k",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 2 · <10k",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 10,
+   "page": 1,
+   "row": "Zone 2 · <10k",
+   "printed": "10.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 2 · <10k",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 11,
+   "page": 1,
+   "row": "Zone 2 · <10k",
+   "printed": "11.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": "<10k",
+    "min": null,
+    "minInclusive": false,
+    "max": 10000,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 10,
+   "page": 1,
+   "row": "Zone 2 · <10k",
+   "printed": "10.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 17.5,
+   "page": 1,
+   "row": "Zone 2 · >10-50k",
+   "printed": "17.50%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 17.5,
+   "page": 1,
+   "row": "Zone 2 · >10-50k",
+   "printed": "17.50%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 10,
+   "page": 1,
+   "row": "Zone 2 · >10-50k",
+   "printed": "10.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 17.5,
+   "page": 1,
+   "row": "Zone 2 · >10-50k",
+   "printed": "17.50%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 12,
+   "page": 1,
+   "row": "Zone 2 · >10-50k",
+   "printed": "12.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">10-50k",
+    "min": 10000,
+    "minInclusive": false,
+    "max": 50000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 10,
+   "page": 1,
+   "row": "Zone 2 · >10-50k",
+   "printed": "10.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 20,
+   "page": 1,
+   "row": "Zone 2 · >50k-1L",
+   "printed": "20.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 20,
+   "page": 1,
+   "row": "Zone 2 · >50k-1L",
+   "printed": "20.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 12,
+   "page": 1,
+   "row": "Zone 2 · >50k-1L",
+   "printed": "12.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 20,
+   "page": 1,
+   "row": "Zone 2 · >50k-1L",
+   "printed": "20.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 13,
+   "page": 1,
+   "row": "Zone 2 · >50k-1L",
+   "printed": "13.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">50k-1L",
+    "min": 50000,
+    "minInclusive": false,
+    "max": 100000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 10,
+   "page": 1,
+   "row": "Zone 2 · >50k-1L",
+   "printed": "10.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 22,
+   "page": 1,
+   "row": "Zone 2 · >1L-2L",
+   "printed": "22.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 22,
+   "page": 1,
+   "row": "Zone 2 · >1L-2L",
+   "printed": "22.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 12,
+   "page": 1,
+   "row": "Zone 2 · >1L-2L",
+   "printed": "12.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 22,
+   "page": 1,
+   "row": "Zone 2 · >1L-2L",
+   "printed": "22.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 14,
+   "page": 1,
+   "row": "Zone 2 · >1L-2L",
+   "printed": "14.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">1L-2L",
+    "min": 100000,
+    "minInclusive": false,
+    "max": 200000,
+    "maxInclusive": true
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 10.5,
+   "page": 1,
+   "row": "Zone 2 · >1L-2L",
+   "printed": "10.50%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "Package / Petrol / NCB & N-NCB",
+   "percent": 23,
+   "page": 1,
+   "row": "Zone 2 · >2L",
+   "printed": "23.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "Package / Non - Petrol / NCB",
+   "percent": 23,
+   "page": 1,
+   "row": "Zone 2 · >2L",
+   "printed": "23.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "PACKAGE",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "Package / Non - Petrol / N-NCB",
+   "percent": 12.5,
+   "page": 1,
+   "row": "Zone 2 · >2L",
+   "printed": "12.50%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "PETROL",
+   "ncb": "ANY",
+   "column": "SAOD / Petrol / NCB & N-NCB",
+   "percent": 23,
+   "page": 1,
+   "row": "Zone 2 · >2L",
+   "printed": "23.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NCB",
+   "column": "SAOD / Non -Petrol / NCB",
+   "percent": 15,
+   "page": 1,
+   "row": "Zone 2 · >2L",
+   "printed": "15.00%"
+  },
+  {
+   "zone": 2,
+   "slab": {
+    "label": ">2L",
+    "min": 200000,
+    "minInclusive": false,
+    "max": null,
+    "maxInclusive": false
+   },
+   "section": "SAOD",
+   "fuel": "NON_PETROL",
+   "ncb": "NO_NCB",
+   "column": "SAOD / Non -Petrol / N-NCB",
+   "percent": 10.5,
+   "page": 1,
+   "row": "Zone 2 · >2L",
+   "printed": "10.50%"
+  }
+ ],
+ "exceptions": [
+  {
+   "id": "slab-basis",
+   "text": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)",
+   "page": 1
+  },
+  {
+   "id": "non-petrol",
+   "text": "*Non Petrol includes Diesel, CNG, LPG",
+   "page": 1
+  },
+  {
+   "id": "new-business-ncb",
+   "text": "#New Business will be considered as NCB",
+   "page": 1
+  },
+  {
+   "id": "ev-hybrid-petrol",
+   "text": "# EV and Hybrid is to be considered in Petrol Grid",
+   "page": 1
+  }
+ ]
+}

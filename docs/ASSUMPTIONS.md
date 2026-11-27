@@ -3,9 +3,12 @@
 Judgement calls made while reading the grids and policies (M0, 2026-11-27). Each one names the safer alternative
 and what it would change. The app surfaces the relevant ones as `warnings` / trace notes at runtime.
 
-## Open questions (need a decision before M3)
+## Decisions taken (2026-11-27)
 
-| # | Question | Options | Recommendation |
+The user accepted the recommendation on all three questions below: **Q1 = (b)**, **Q2 = (b)**, **Q3 = (a)**.
+The table is kept for the reasoning.
+
+| # | Question | Options | Recommendation (adopted) |
 |---|---|---|---|
 | **Q1** | Overall state when one applicable component resolves and the other is unsupported (HDFC: OD 15%, TP not published) | (a) Brief rule: resolved only if *every* applicable component resolves → HDFC overall **unsupported**. (b) Ambiguous if any applicable component is ambiguous; else **resolved if at least one applicable component is resolved** (the unsupported one is listed as a warning); else unsupported → HDFC overall **resolved** | **(b)** — HDFC's grid is an OD grid; "unsupported" overall would hide a valid, cited OD rate. Each component still shows its own state |
 | **Q2** | Fuel not printed (Reliance Kwid; HDFC Bolero Neo) | (a) Missing fact → **ambiguous** + clarifying question (Reliance → ambiguous, candidates 17.5% petrol / 5% diesel). (b) Deterministic **model → single-fuel reference table** (small, documented list of models sold with only one fuel): fuel = `inferred`, confidence lowered, alternative shown, clarification offered → Reliance **resolved 17.5%**, medium confidence | **(b)** — the inference is explicit and checkable, never silent; any model not in the list stays (a). HDFC is unaffected either way (petrol and non-petrol give the same 15%) |
@@ -80,3 +83,36 @@ Jan-26 / file Feb-26; Digit Mar'26 (folder/file name only).
 **A20 — Payout base is reported, not applied.** Tata: SATP % on net premium, Package/SAOD % on OD premium; Reliance: on OD
 premium; HDFC / Digit: not stated. Rupee commission amounts are optional in the challenge and only shown when the base is
 stated.
+
+**A21 — Tata AIG cluster from the RTO location.** The workbook has no RTO → cluster table (its guideline says "RTO
+mapped on policy"). The resolver first looks for a cluster name in the printed RTO location (e.g. "DELHI"), then uses a
+documented state → cluster table in `src/lib/rating/tata.ts` (named city clusters such as MUMBAI/PUNE/NAGPUR, otherwise the
+state's remaining clusters such as ROM1–ROM4 or UP1–UP3). When several clusters remain, it resolves only if they all give
+the same rate. "ROE" is read as "Rest of East" (used for the north-eastern states) with a confidence penalty.
+
+**A22 — Tata AIG vehicle Type is unknown.** No model → Type table exists; every Type is evaluated and the rate is
+resolved only when all Types agree (e.g. DELHI · Renewal · CNG · SATP = 38% for all seven Types). Otherwise ambiguous with
+the candidates and a question.
+
+**A23 — Package TP = 0% (Tata as well as Reliance).** Tata `Pvtcar`!F2 "Package/SAOD % on OD Premium" means a package
+policy's payout is computed on the OD premium only, so the TP part earns 0% — resolved, cited to F2 (same reasoning as A9).
+
+**A24 — Vehicle class not printed.** All supplied grid sections are for private cars. A policy that states another class
+(two-wheeler, commercial) is unsupported; one that states no class is rated as a private car with a confidence penalty
+(×0.9) and a warning.
+
+**A25 — Go Digit package / SAOD / new business.** No private-car package or SAOD sheet exists for renewal/rollover →
+unsupported. The `4W New Business 1+3` sheet does not say which premium its rate applies to → unsupported rather than
+guessing an OD/TP split.
+
+**A26 — Reliance CPA unknown.** `Enabler…`!A47 deducts 1% when owner-driver PA cover is absent. If the policy does not show
+whether CPA is included and that changes the rate, the result is ambiguous with both candidates.
+
+**A27 — HDFC NCR.** The zone map has both state rows and an "NCR" row. A location in the NCR (Gurgaon, Noida, Ghaziabad, …)
+must get the same zone from both; if they disagreed the result would be ambiguous. (Haryana, UP and NCR are all Zone 2.)
+
+**A28 — Confidence rule.** For each component: the lowest confidence among the facts its lookup used, × 0.7 if any of
+those facts' quotes could not be verified against the page text, × each penalty (0.8 inferred fuel, 0.9 grid period
+mismatch / vehicle class not stated / continuity unchecked, 0.85 assumed cluster meaning). Overall = the weakest applicable
+component; ≥ 0.8 high, ≥ 0.5 medium, otherwise low. A component's `confidence` field is 0 unless it is resolved; the
+overall confidence also describes refusals (how sure we are that no rate applies).

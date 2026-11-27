@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import useSWR from "swr";
+import { CitationList } from "@/components/citation";
 import { FactsTable } from "@/components/facts-table";
 import { RunStatusBadge, StateBadge } from "@/components/status-badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -29,7 +30,14 @@ interface RunResponse {
   } | null;
 }
 
-function ComponentCard({ c }: { c: ComponentResult }) {
+function ComponentCard({
+  c,
+  policyId,
+}: {
+  c: ComponentResult;
+  policyId: string | null;
+}) {
+  const na = c.applicability === "not_applicable";
   return (
     <Card>
       <CardHeader>
@@ -37,7 +45,7 @@ function ComponentCard({ c }: { c: ComponentResult }) {
           <span>
             {c.component === "OD" ? "Own Damage (OD)" : "Third Party (TP)"}
           </span>
-          {c.applicability === "not_applicable" ? (
+          {na ? (
             <span className="text-sm font-normal text-muted-foreground">
               not applicable
             </span>
@@ -46,11 +54,58 @@ function ComponentCard({ c }: { c: ComponentResult }) {
           )}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-1 text-sm">
+      <CardContent className="space-y-2 text-sm">
         <p className="text-3xl font-semibold tabular-nums">
-          {c.ratePercent != null ? `${c.ratePercent}%` : "—"}
+          {na ? "n/a" : c.ratePercent != null ? `${c.ratePercent}%` : "—"}
+          {c.basis && c.ratePercent != null && (
+            <span className="ml-2 text-sm font-normal text-muted-foreground">
+              on {c.basis}
+            </span>
+          )}
         </p>
-        {c.reason && <p className="text-muted-foreground">{c.reason}</p>}
+        {c.reason && (
+          <p className={c.state === "resolved" ? "" : "text-muted-foreground"}>
+            {c.reason}
+          </p>
+        )}
+        {c.rateCitation && (
+          <div>
+            <p className="text-xs font-medium">Rate cell</p>
+            <CitationList citations={[c.rateCitation]} policyId={policyId} />
+          </div>
+        )}
+        {c.candidates && c.candidates.length > 0 && (
+          <div>
+            <p className="text-xs font-medium">
+              {c.state === "resolved"
+                ? "Alternative if the inferred fact is wrong"
+                : "Possible rates"}
+            </p>
+            <ul className="mt-1 space-y-0.5 text-xs">
+              {c.candidates.map((k, i) => (
+                <li key={i}>
+                  <span className="font-medium tabular-nums">
+                    {k.ratePercent}%
+                  </span>
+                  {k.label && (
+                    <span className="text-muted-foreground"> — {k.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {c.question && (
+          <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+            <span className="font-medium">To resolve: </span>
+            {c.question}
+          </p>
+        )}
+        {c.state === "resolved" && (
+          <p className="text-xs text-muted-foreground">
+            confidence {c.confidence}
+          </p>
+        )}
       </CardContent>
     </Card>
   );
@@ -184,16 +239,54 @@ export function RunView({ id }: { id: string }) {
       {result && (
         <>
           <div className="grid gap-4 md:grid-cols-2">
-            <ComponentCard c={result.components.OD} />
-            <ComponentCard c={result.components.TP} />
+            <ComponentCard
+              c={result.components.OD}
+              policyId={policy?.id ?? null}
+            />
+            <ComponentCard
+              c={result.components.TP}
+              policyId={policy?.id ?? null}
+            />
           </div>
 
           <Card>
             <CardHeader>
               <CardTitle>Explanation</CardTitle>
+              {result.insurerGrid && (
+                <CardDescription>
+                  Grid: {result.insurerGrid.sourceFile} →{" "}
+                  {result.insurerGrid.ruleFile} (SHA-256{" "}
+                  {result.insurerGrid.sha256.slice(0, 12)}…)
+                </CardDescription>
+              )}
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <p>{result.explanation}</p>
+              {result.confidence && (
+                <div>
+                  <p className="font-medium">
+                    Confidence: {result.confidence.level} (
+                    {result.confidence.score})
+                  </p>
+                  <ul className="list-disc pl-5 text-xs text-muted-foreground">
+                    {result.confidence.reasons.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {result.clarifications && result.clarifications.length > 0 && (
+                <div className="rounded-md bg-amber-50 p-3 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                  <p className="font-medium">
+                    Questions that would settle this
+                  </p>
+                  <ul className="list-disc pl-5">
+                    {result.clarifications.map((q) => (
+                      <li key={q}>{q}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {result.warnings.length > 0 && (
                 <ul className="list-disc space-y-1 pl-5 text-amber-700 dark:text-amber-300">
                   {result.warnings.map((w) => (
@@ -241,6 +334,10 @@ export function RunView({ id }: { id: string }) {
                         {s.kind}
                       </span>
                       {s.description}
+                      <CitationList
+                        citations={s.citations}
+                        policyId={policy?.id ?? null}
+                      />
                     </span>
                   </li>
                 ))}

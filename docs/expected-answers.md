@@ -11,13 +11,13 @@ Hand-transcribed facts (page + verbatim quote) are in `tests/fixtures/expected-f
 
 | # | Sample | OD | TP | Overall |
 |---|---|---|---|---|
-| 1 | `pvt-car-comprehensive-hdfc-ergo.pdf` | **resolved 15%** | **unsupported** — grid publishes no TP rate | resolved* [Q1] |
+| 1 | `pvt-car-comprehensive-hdfc-ergo.pdf` | **resolved 15%** | **unsupported** — grid publishes no TP rate | resolved (Q1) |
 | 2 | `pvt-car-satp-go-digit.pdf` | **not applicable** (stand-alone TP) | **resolved 29.5%** | resolved |
-| 3 | `pvt-car-comprehensive-reliance.pdf` | **resolved 17.5%** (fuel inferred: petrol) [Q2] | **resolved 0%** — payout on OD premium only | resolved |
+| 3 | `pvt-car-comprehensive-reliance.pdf` | **resolved 17.5%** (fuel inferred: petrol) (Q2, adopted) | **resolved 0%** — payout on OD premium only | resolved |
 | 4 | `pvt-car-satp-tata-aig.pdf` | **not applicable** (stand-alone TP) | **unsupported** — 578-day lapse, grid has no bucket for lapsed business | unsupported |
 
-\* Under the brief's original overall rule ("resolved only if every applicable component is resolved") HDFC would be
-`unsupported` overall even though OD resolves. See [Q1].
+Overall state rule (Q1, adopted): ambiguous if any applicable component is ambiguous; otherwise resolved if at least one
+applicable component is resolved (the other component keeps its own state and is listed as a warning); otherwise unsupported.
 
 ---
 
@@ -52,7 +52,7 @@ starts 29/03/2026 → 0-day gap).
 3. Section: comprehensive → **Package** columns.
 4. Slab: net OD premium ₹8,053 → **`<10k`** (p1 · Zone 2 table · row "<10k"). Every OD figure on the policy
    (2,433 / 1,581 / 8,053) gives the same slab. Basis per footnote p1 "Slab will be calculated basis comprehensive + SAOD
-   GWP on PVT CAR (SATP premium is excluded for slab achievement)" — read as the OD premium (A3) [Q3].
+   GWP on PVT CAR (SATP premium is excluded for slab achievement)" — read as the OD premium (A3) (Q3, adopted).
 5. NCB: the policy carries NCB (35%) → **NCB** column.
 6. Fuel: not printed. Package · Petrol · "NCB & N-NCB" = **15.00%**; Package · Non-Petrol · "NCB" = **15.00%** →
    identical, so **fuel does not change the result** (no inference needed).
@@ -62,7 +62,7 @@ starts 29/03/2026 → 0-day gap).
    base is not stated, so no TP rate can be read (A4).
 
 **Alternatives shown in the trace:** if the slab were the policy's whole GWP (₹11,869 excl. GST or ₹14,005 incl.) →
-`>10-50k` → 17.50% (A3, [Q3]).
+`>10-50k` → 17.50% (A3, (Q3, adopted)).
 
 ---
 
@@ -131,7 +131,7 @@ the registration year (mfg year unusable, A11).
 3. Model: `Make Model wise segment`!A397:C397 RENAULT | KWID | **SMALL** — model identified; the PC grid has no segment
    split, so the segment does not change the rate.
 4. Fuel: not printed. Petrol → C11 = **22.5**; Diesel → D11 = **10** — **the fuel changes the answer.** The Kwid is sold
-   only with petrol engines → fuel **inferred = petrol** (flagged `inferred`, confidence lowered) [Q2], A5.
+   only with petrol engines → fuel **inferred = petrol** (flagged `inferred`, confidence lowered) (Q2, adopted), A5.
 5. Footnote `PRIVATE CAR COMP, SAOD & STP`!H3 "Payout for < 1000 CC, PO will be 5% lesser than the above Grid": 999 cc <
    1000 → 22.5 − 5 = **17.5** (percentage points, A6).
 6. Other T&C: H4 standalone-ZD reduction — not a stand-alone ZD policy → no effect. H5 extended warranty — n/a.

@@ -65,10 +65,16 @@ export interface ComponentResult {
   /** null unless resolved */
   ratePercent: number | null;
   rateCitation: Citation | null;
-  /** required when not resolved */
+  /** required when not resolved; for resolved results a short summary of how the rate was found */
   reason: string | null;
-  candidates?: { ratePercent: number; citation: Citation }[];
+  /** Possible rates when ambiguous, or the alternatives considered when an inferred fact was used. */
+  candidates?: { ratePercent: number; citation: Citation; label?: string }[];
+  /** 0 unless resolved (see confidence rule in README). */
   confidence: number;
+  /** Which premium the rate applies to, when the grid says (e.g. "OD premium", "net premium"). */
+  basis?: string;
+  /** A question that would let the lookup finish (ambiguous / refused results). */
+  question?: string;
 }
 
 export interface TraceStep {
@@ -101,6 +107,14 @@ export interface AnalysisResult {
   trace: TraceStep[];
   explanation: string;
   warnings: string[];
+  /** Confidence in the overall decision (resolved rate or refusal), with the reasons it is not higher. */
+  confidence?: {
+    level: "high" | "medium" | "low";
+    score: number;
+    reasons: string[];
+  };
+  /** Questions that would resolve an ambiguous / refused component. */
+  clarifications?: string[];
 }
 
 export type RunStatus = "queued" | "processing" | "done" | "failed";

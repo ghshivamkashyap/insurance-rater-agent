@@ -3,8 +3,8 @@ import { UserFacingError } from "@/lib/errors";
 import { analyzePolicy } from "@/lib/pipeline";
 import { expectedAsRaw, fakeLlm, fixtureOcr, samplePolicy } from "./helpers";
 
-describe("pipeline (M2: facts, no rating yet)", () => {
-  it("returns facts, trace and applicability but never a rate", async () => {
+describe("pipeline (extraction → rating)", () => {
+  it("returns facts, a numbered trace, applicability, the rate and confidence", async () => {
     const { pageCount, result, extraction } = await analyzePolicy(
       {
         pdf: Buffer.from(samplePolicy("pvt-car-satp-go-digit")),
@@ -25,9 +25,12 @@ describe("pipeline (M2: facts, no rating yet)", () => {
     });
     expect(result.components.TP).toMatchObject({
       applicability: "applicable",
-      ratePercent: null,
+      state: "resolved",
+      ratePercent: 29.5,
     });
-    expect(result.overallState).not.toBe("resolved");
+    expect(result.overallState).toBe("resolved");
+    expect(result.confidence?.level).toMatch(/high|medium|low/);
+    expect(result.explanation).toMatch(/TP: 29.5%/);
     expect(result.trace.map((s) => s.n)).toEqual(
       result.trace.map((_, i) => i + 1),
     );

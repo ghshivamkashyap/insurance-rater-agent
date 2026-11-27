@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
-    "extract:samples": "tsx scripts/extract-samples.ts"
+    "extract:samples": "tsx scripts/extract-samples.ts",
+    "convert-grids": "tsx scripts/convert-grids.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

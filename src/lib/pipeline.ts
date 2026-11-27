@@ -6,17 +6,17 @@ import {
   type ExtractionSummary,
 } from "@/lib/extract";
 import { GeminiExtractor } from "@/lib/extract/gemini";
-import { describePolicyType } from "@/lib/extract/normalize";
-import type { PolicyType } from "@/lib/extract/parse";
 import { ocrAvailable, ocrPdfPages } from "@/lib/ocr";
-import type { AnalysisResult, ComponentResult, TraceStep } from "@/lib/types";
+import { rate, RULES_VERSION } from "@/lib/rating";
+import type { AnalysisResult, TraceStep } from "@/lib/types";
 
 /**
- * PDF → AnalysisResult. M2: facts are extracted, verified and normalised; the grid lookup (M3) is not
- * implemented yet, so OD/TP show applicability but no rate.
+ * PDF → AnalysisResult:
+ *   1. extraction (LLM reads the policy; deterministic verification + normalisation) — src/lib/extract
+ *   2. rating (pure, deterministic grid lookup for OD and TP) — src/lib/rating
  */
-export const PIPELINE_STAGE = "m2-extraction";
-export const RULES_VERSION = null;
+export const PIPELINE_STAGE = "m3-rating";
+export { RULES_VERSION };
 
 export interface AnalyzeInput {
   pdf: Buffer;
@@ -34,68 +34,26 @@ export async function analyzePolicy(
   deps?: ExtractDeps,
 ): Promise<AnalyzeOutput> {
   const ex = await extractPolicyFacts(pdf, deps ?? (await defaultDeps()));
-
-  const components = {
-    OD: pending("OD", applicability("OD", ex.normalized.policyType)),
-    TP: pending("TP", applicability("TP", ex.normalized.policyType)),
-  };
-  const drafts = [
-    ...ex.steps,
-    {
-      kind: "stop" as const,
-      description: ex.normalized.policyType
-        ? `Policy is ${describePolicyType(ex.normalized.policyType)}. The commission-grid lookup is not implemented yet, so no rate is returned.`
-        : "The policy type could not be determined, and the commission-grid lookup is not implemented yet.",
-      citations: [],
-    },
-  ];
-  const trace: TraceStep[] = drafts.map((d, i) => ({ n: i + 1, ...d }));
+  const r = rate({ n: ex.normalized, facts: ex.facts });
+  const trace: TraceStep[] = [...ex.steps, ...r.steps].map((d, i) => ({
+    n: i + 1,
+    ...d,
+  }));
 
   return {
     pageCount: ex.pageCount,
     extraction: ex.summary,
     result: {
-      overallState: "unsupported",
-      insurerGrid: null,
+      overallState: r.overallState,
+      insurerGrid: r.insurerGrid,
       facts: ex.facts,
-      components,
+      components: r.components,
       trace,
-      explanation: `Extracted ${ex.summary.quotesChecked} facts from the policy with ${ex.summary.model}; ${ex.summary.quotesVerified} of their quotes were confirmed in the page text. Rate lookup is not implemented yet.`,
-      warnings: [
-        "Facts only — the commission-grid lookup is not implemented yet.",
-        ...ex.warnings,
-      ],
+      explanation: r.explanation,
+      warnings: [...ex.warnings, ...r.warnings],
+      confidence: r.confidence,
+      clarifications: r.clarifications,
     },
-  };
-}
-
-function applicability(
-  c: "OD" | "TP",
-  t: PolicyType | null,
-): ComponentResult["applicability"] {
-  if (!t) return "unknown";
-  if (t === "SATP") return c === "OD" ? "not_applicable" : "applicable";
-  if (t === "SAOD") return c === "TP" ? "not_applicable" : "applicable";
-  return "applicable";
-}
-
-function pending(
-  component: "OD" | "TP",
-  app: ComponentResult["applicability"],
-): ComponentResult {
-  return {
-    component,
-    applicability: app,
-    state: "unsupported",
-    ratePercent: null,
-    rateCitation: null,
-    reason:
-      app === "not_applicable"
-        ? component === "OD"
-          ? "Not applicable: stand-alone third-party policy (no own-damage cover)."
-          : "Not applicable: stand-alone own-damage policy (no third-party cover)."
-        : "The commission-grid lookup is not implemented yet.",
-    confidence: 0,
   };
 }
 

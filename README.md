@@ -4,9 +4,19 @@ Upload a motor insurance policy PDF; the app extracts the policy facts, finds th
 the broker commission rate **separately for Own Damage (OD) and Third Party (TP)** — `resolved`, `unsupported` or
 `ambiguous` — with a citation for every fact, mapping and rate and a plain-language decision trace.
 
-> **Status: M1 (core path).** Upload → durable storage → background processing → history works end to end. The
-> analysis itself is a placeholder until M2 (extraction) and M3 (grid rating). Expected answers for the four sample
-> policies are worked out in [`docs/expected-answers.md`](docs/expected-answers.md).
+> **Status: M3.** Upload → durable storage → Gemini extraction with page-cited quotes → deterministic grid lookup for
+> OD and TP → result with citations, confidence and decision trace. All four sample policies produce the answers worked
+> out in [`docs/expected-answers.md`](docs/expected-answers.md). Still to come: result-page polish (M4) and final docs
+> and deployment (M5).
+
+## Results for the four sample policies
+
+| Policy | OD | TP | Overall |
+|---|---|---|---|
+| HDFC ERGO comprehensive | **15%** — p1 Zone 2 · `<10k` · Package | unsupported — the grid has no TP rate | resolved |
+| Go Digit stand-alone TP | not applicable | **29.5%** — `4W SATP`!E293 | resolved |
+| Reliance comprehensive | **17.5%** — C11 22.5 − 5 (H3: < 1000 cc); fuel inferred petrol | **0%** — H2: payout on OD premium only | resolved |
+| Tata AIG stand-alone TP | not applicable | unsupported — 578 days without cover; no bucket for lapsed business (nearest row V511 = 38% shown, not used) | unsupported |
 
 - **Live app:** _added after the first Render deploy_
 - **Challenge brief:** [`data/reference/challenge.md`](data/reference/challenge.md)
@@ -34,7 +44,7 @@ The storage boundary is [`src/lib/storage/repository.ts`](src/lib/storage/reposi
 [`tests/storage.test.ts`](tests/storage.test.ts) (a fresh MongoDB client reads back byte-identical PDFs, dedupe,
 atomic job claiming, restart requeue, stale-run timeout, history order).
 
-## How it works (M1)
+## How it works
 
 ```
 Browser ──POST /api/policies (multipart PDF)──▶ verify %PDF + size → GridFS + policies → runs{queued} → 202 {runId}
@@ -42,7 +52,31 @@ Browser ──POST /api/policies (multipart PDF)──▶ verify %PDF + size →
    │                                     background worker (started by src/instrumentation.ts)
    │                                     claims queued runs atomically → analyse → runs{done|failed}
    └──polls GET /api/runs/:id ◀───────────────────────────────┘
+
+analyse = 1. extraction (src/lib/extract) — the only non-deterministic step
+            PDF → Gemini: every field with page + verbatim quote → OCR of the cited scanned pages → quote check
+            → normalisation (RTO code, state, dates, amounts, business type, gap in cover, vehicle age)
+          2. rating (src/lib/rating) — pure TypeScript, no LLM
+            insurer → rules/<insurer>.json → OD/TP applicability → scope → mappings (zone/cluster/region)
+            → declines and footnotes → rate cell → state, confidence, explanation, trace
 ```
+
+**Grids.** `npm run convert-grids` turns each original grid in `data/reference/raters/` into `rules/<insurer>.json`:
+every rate with its cell (XLSX) or page + row (PDF), every mapping table and footnote, and the source file's SHA-256
+(checked against `MANIFEST.json`). Rows hidden by saved Excel filters are included. `tests/rules.test.ts` fails if the
+committed rule files drift from what the converter produces. Grid quirks are documented in
+[`docs/grid-notes.md`](docs/grid-notes.md); judgement calls in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md).
+
+**Result states.** Each of OD and TP is `resolved` (rate + exact cell), `unsupported` (the grid has no rate for this case
+— with the reason and evidence) or `ambiguous` (a missing or uncertain fact changes the rate — with the possible rates
+and a question). A component that does not apply (OD on a stand-alone TP policy) is "not applicable", never 0%.
+Overall: ambiguous if any applicable component is ambiguous; otherwise resolved if at least one is resolved; otherwise
+unsupported.
+
+**Confidence.** Per component: the lowest confidence among the facts the lookup used, × 0.7 if any of their quotes could
+not be verified against the page text, × penalties (0.8 inferred fuel; 0.9 grid period mismatch, vehicle class not
+stated or continuity unchecked; 0.85 assumed cluster meaning). Overall = the weakest applicable component:
+≥ 0.8 high, ≥ 0.5 medium, otherwise low — with the reasons listed on the result.
 
 | Route | Purpose |
 |---|---|
@@ -97,6 +131,10 @@ docs/                  grid notes, expected answers, assumptions
 src/app/               pages (upload + history, run view) and API routes
 src/lib/storage/       MongoDB/GridFS repository (the storage boundary)
 src/lib/worker.ts      background job processing
-src/lib/pipeline.ts    PDF → analysis result (placeholder in M1)
-tests/                 Vitest suites and hand-transcribed sample facts
+src/lib/pipeline.ts    PDF → analysis result (extraction, then rating)
+src/lib/extract/       Gemini extraction, OCR, quote verification, normalisation
+src/lib/grids/         grid converters (XLSX via exceljs, PDF via pdf.js) and rule-file types
+src/lib/rating/        deterministic resolvers: hdfc.ts, digit.ts, reliance.ts, tata.ts + engine (index.ts)
+rules/                 converted grids (generated by npm run convert-grids; do not edit by hand)
+tests/                 Vitest suites, hand-transcribed sample facts, recorded Gemini replies, OCR fixtures
 ```

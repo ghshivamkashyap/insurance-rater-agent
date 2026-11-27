@@ -438,8 +438,19 @@ Commit at the end of each milestone. Run `npm test` and `npm run build` before e
 - Drift test: re-running the converter reproduces the committed JSON; source sha256 matches MANIFEST.
 - Resolver per §8.3. Golden tests for the 4 samples (values from `docs/expected-answers.md`) + all edge cases in §11.
 
+> **M3 done.** `src/lib/grids/convert/*` (exceljs / pdf.js, layout assertions → `GridLayoutError`, SHA-256 vs MANIFEST)
+> → `rules/*.json` (generated, Prettier-ignored, bundled into the app by import). `src/lib/rating/`: `common.ts`
+> (`decide()`: all possibilities agree → resolved; inferred value narrows → resolved + penalty + alternatives; else
+> ambiguous + question), one resolver per insurer, `index.ts` engine (route → applicability → scope → resolver →
+> overall state Q1, confidence A28, explanation). Fuel inference table: `src/lib/reference/fuel-by-model.ts` (Q2).
+> Tests: `rules.test.ts` (drift), `rating.samples.test.ts` (golden, from hand facts and recorded Gemini replies),
+> `rating.edge.test.ts`. 170 tests. Run page shows rate cells, basis, alternatives, questions, confidence, trace citations.
+
 **M4 — Result UI**
 OD/TP cards, facts table with page links + verified badges, trace, explanation, warnings, JSON download, retry, failure states.
+Follow-ups found in M3: a live Reliance reply had no vehicle class and a policy type without "Private Car" → the
+"vehicle class not stated" penalty dropped confidence to low (0.41) although the rate was right — consider deriving the class
+from the insurer's product title / model segment. Clarification answers (re-rate a run with a user-supplied fact) are not built yet.
 
 **M5 — Docs and polish**
 README, ARCHITECTURE, ASSUMPTIONS, `outputs/` for the 4 samples (`npm run samples`), error states, final deploy.
@@ -492,6 +503,9 @@ On the live URL, test at least one PDF that is **not** in the samples, one non-m
 | 2026-11-27 | **Extraction model: `gemini-3.5-flash-lite`** (fallbacks `gemini-3.5-flash`, `gemini-3.8-flash`), thinking LOW | Live run on the 4 samples: all 44 brokerage-relevant facts correct, 6–8 s per PDF (3.5-flash: 1–3 min and often overloaded); separate free-tier quota |
 | 2026-11-27 | Gemini response schema written in Gemini's native format (`responseSchema`, `nullable: true`), not zod's JSON Schema | zod emits `anyOf` for nullables → flash-lite 400 "too many states"; zod remains the validator |
 | 2026-11-27 | Busy AI service → run waits and auto-retries (3/10/20 min) instead of failing; quota exhausted → clear failure | Free tier overload is frequent; retrying a daily quota only burns more quota |
+| 2026-11-27 | Q1/Q2/Q3 adopted (user): overall resolved if ≥1 applicable component resolved and none ambiguous; fuel inferred from a small single-fuel model table when it changes the rate; HDFC slab = net OD premium | See docs/ASSUMPTIONS.md |
+| 2026-11-27 | One resolver module per insurer over grid-specific rule JSON (shared `decide()` + engine), not a generic rule interpreter | The four grids differ too much (zone maps, notes, T&C adjustments, cluster columns); explicit code is easier to review and test |
+| 2026-11-27 | Rule files imported (bundled) rather than read from disk at runtime | Works in the standalone Docker build without file tracing config |
 
 ---
 
