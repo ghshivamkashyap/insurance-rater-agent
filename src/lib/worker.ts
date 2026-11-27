@@ -8,9 +8,9 @@ import type { Repository, RunDoc } from "@/lib/storage/repository";
 export const AUTO_RETRY_DELAYS_MIN = [3, 10, 20];
 
 /** A single job may not run longer than this (Gemini on a 15-page scan with retries can take minutes). */
-export const JOB_TIMEOUT_MS = 8 * 60_000;
+export const JOB_TIMEOUT_MS = 10 * 60_000;
 /** `GET /api/runs` fails runs stuck in `processing` for longer than this. Must exceed JOB_TIMEOUT_MS. */
-export const STALE_AFTER_MS = 10 * 60_000;
+export const STALE_AFTER_MS = 12 * 60_000;
 /** Safety-net poll in case a "kick" was missed. */
 const POLL_MS = 15_000;
 

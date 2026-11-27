@@ -12,6 +12,9 @@ export interface PageText {
 /** A page with fewer characters than this in its text layer is treated as a scan. */
 export const MIN_TEXT_LAYER_CHARS = 40;
 
+/** At most this many scanned pages are OCR'd per policy (the ones cited most often). */
+export const MAX_OCR_PAGES = 4;
+
 /**
  * Opens the PDF with pdf.js and reads each page's text layer. Unreadable, encrypted or empty PDFs
  * become clear user-facing errors.
@@ -58,9 +61,13 @@ export async function addOcrText(
   wanted: number[],
   ocr: OcrFn | null,
 ): Promise<{ pages: PageText[]; ocrPages: number[]; ocrError: string | null }> {
-  const todo = [...new Set(wanted)]
+  // Most-cited pages first (they verify the most quotes), capped: OCR is slow on a small server.
+  const counts = new Map<number, number>();
+  for (const p of wanted) counts.set(p, (counts.get(p) ?? 0) + 1);
+  const todo = [...counts.keys()]
     .filter((p) => pages[p - 1]?.source === "none")
-    .sort((a, b) => a - b);
+    .sort((a, b) => counts.get(b)! - counts.get(a)! || a - b)
+    .slice(0, MAX_OCR_PAGES);
   if (!ocr || todo.length === 0) return { pages, ocrPages: [], ocrError: null };
   try {
     const texts = await ocr(pdf, todo);

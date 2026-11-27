@@ -61,6 +61,20 @@ describe("routing and applicability", () => {
     expect(r.components.OD.reason).toMatch(/ICICI Lombard/);
   });
 
+  it("a document that is not a motor policy → unsupported with a clear reason (not a question)", () => {
+    const r = rated(
+      HDFC,
+      Object.fromEntries(
+        Object.keys(expectedAsRaw(HDFC)).map((k) => [k, null]),
+      ) as Record<keyof RawExtraction, null>,
+    );
+    expect(r.overallState).toBe("unsupported");
+    expect(r.components.OD.reason).toMatch(
+      /does not look like a motor insurance policy/,
+    );
+    expect(r.clarify).toEqual([]);
+  });
+
   it("insurer not readable → ambiguous with a question", () => {
     const r = rated(HDFC, { insurer: null });
     expect(r.overallState).toBe("ambiguous");

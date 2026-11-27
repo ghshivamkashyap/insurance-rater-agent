@@ -34,6 +34,8 @@ export async function GET() {
       model: env?.GEMINI_MODEL ?? null,
     },
     maxUploadMb: env?.MAX_UPLOAD_MB ?? null,
+    // Render sets RENDER_GIT_COMMIT on every deploy — shows which commit is live.
+    commit: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? null,
   };
   return Response.json(body, {
     status: mongo ? 200 : 503,

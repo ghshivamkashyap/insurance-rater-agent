@@ -112,6 +112,23 @@ export function rate(input: RatingInput): RatingOutcome {
       null,
     );
 
+  // 0. is this a motor policy at all? (no insurer, no policy type and no registration number found)
+  if (
+    !facts.insurer?.raw &&
+    !t &&
+    !n.registrationNumber &&
+    !facts.policyType?.raw
+  ) {
+    const leg: Leg = {
+      state: "unsupported",
+      reason:
+        "This document does not look like a motor insurance policy: no insurer, policy type or vehicle registration number was found in it.",
+      citations: [],
+    };
+    steps.push({ kind: "stop", description: leg.reason, citations: [] });
+    return both(leg);
+  }
+
   // 1. route
   const grid = n.insurerId ? GRIDS[n.insurerId] : undefined;
   if (!grid) {
