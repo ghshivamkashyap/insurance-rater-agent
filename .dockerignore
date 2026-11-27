@@ -8,7 +8,6 @@ coverage
 *.log
 .vscode
 .idea
-tests
 docs
 data/reference/sample-policies
 vitest.config.mts
