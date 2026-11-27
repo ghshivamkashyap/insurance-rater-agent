@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { extractPolicyFacts } from "@/lib/extract";
-import { expectedAsRaw, fakeLlm, fixtureOcr, samplePolicy, type SampleName } from "./helpers";
+import {
+  expectedAsRaw,
+  fakeLlm,
+  fixtureOcr,
+  samplePolicy,
+  type SampleName,
+} from "./helpers";
 
 /**
  * Extraction pipeline on the four real sample PDFs, with the LLM replaced by the hand-transcribed
@@ -10,13 +16,21 @@ import { expectedAsRaw, fakeLlm, fixtureOcr, samplePolicy, type SampleName } fro
  */
 async function run(name: SampleName) {
   const ocr = fixtureOcr(name);
-  const out = await extractPolicyFacts(Buffer.from(samplePolicy(name)), { llm: fakeLlm(expectedAsRaw(name)), ocr });
+  const out = await extractPolicyFacts(Buffer.from(samplePolicy(name)), {
+    llm: fakeLlm(expectedAsRaw(name)),
+    ocr,
+  });
   return { ...out, ocr };
 }
 
 describe("extraction pipeline on the four samples", () => {
   it("HDFC ERGO comprehensive", async () => {
-    const { normalized: n, facts, summary, ocr } = await run("pvt-car-comprehensive-hdfc-ergo");
+    const {
+      normalized: n,
+      facts,
+      summary,
+      ocr,
+    } = await run("pvt-car-comprehensive-hdfc-ergo");
     expect(n).toMatchObject({
       insurerId: "HDFC_ERGO",
       insurerHasGrid: true,
@@ -44,13 +58,25 @@ describe("extraction pipeline on the four samples", () => {
     // Only the cited (scanned) pages are OCR'd, not all 9.
     expect(ocr.requested.sort()).toEqual([1]);
     expect(summary.ocrPages).toEqual([1]);
-    expect(facts.ncbPercent.citation).toMatchObject({ kind: "policy", page: 1, quoteVerified: true, verifiedBy: "ocr" });
+    expect(facts.ncbPercent.citation).toMatchObject({
+      kind: "policy",
+      page: 1,
+      quoteVerified: true,
+      verifiedBy: "ocr",
+    });
     expect(facts.fuelType).toMatchObject({ value: null, status: "not_found" });
-    expect(facts.businessType).toMatchObject({ value: "ROLLOVER", source: "derived" });
+    expect(facts.businessType).toMatchObject({
+      value: "ROLLOVER",
+      source: "derived",
+    });
   });
 
   it("Go Digit stand-alone TP (faint registration, invalid manufacture year)", async () => {
-    const { normalized: n, facts, warnings } = await run("pvt-car-satp-go-digit");
+    const {
+      normalized: n,
+      facts,
+      warnings,
+    } = await run("pvt-car-satp-go-digit");
     expect(n).toMatchObject({
       insurerId: "GO_DIGIT",
       policyType: "SATP",
@@ -71,7 +97,9 @@ describe("extraction pipeline on the four samples", () => {
     expect(facts.manufactureYear.status).toBe("uncertain");
     expect(warnings.join(" ")).toMatch(/"0001-01-01".*not a valid year/);
     // The registration is printed in faint grey: OCR cannot read it, so the quote stays unverified.
-    expect(facts.registrationNumber.citation).toMatchObject({ quoteVerified: false });
+    expect(facts.registrationNumber.citation).toMatchObject({
+      quoteVerified: false,
+    });
     expect(facts.registrationNumber.note).toMatch(/quote not verified/);
   });
 
@@ -101,7 +129,11 @@ describe("extraction pipeline on the four samples", () => {
   });
 
   it("Tata AIG stand-alone TP (578-day lapse)", async () => {
-    const { normalized: n, warnings, steps } = await run("pvt-car-satp-tata-aig");
+    const {
+      normalized: n,
+      warnings,
+      steps,
+    } = await run("pvt-car-satp-tata-aig");
     expect(n).toMatchObject({
       insurerId: "TATA_AIG",
       previousInsurerId: "TATA_AIG",
@@ -122,7 +154,9 @@ describe("extraction pipeline on the four samples", () => {
       vehicleAgeYears: 15,
     });
     expect(warnings.join(" ")).toMatch(/lapsed for 578 day/);
-    expect(steps.map((s) => s.description).join("\n")).toMatch(/578 day\(s\) without cover/);
+    expect(steps.map((s) => s.description).join("\n")).toMatch(
+      /578 day\(s\) without cover/,
+    );
   });
 
   it("verifies most quotes against OCR text and records the extraction summary", async () => {
@@ -133,10 +167,13 @@ describe("extraction pipeline on the four samples", () => {
   });
 
   it("works without OCR: facts still extracted, quotes flagged unverified with a warning", async () => {
-    const out = await extractPolicyFacts(Buffer.from(samplePolicy("pvt-car-satp-tata-aig")), {
-      llm: fakeLlm(expectedAsRaw("pvt-car-satp-tata-aig")),
-      ocr: null,
-    });
+    const out = await extractPolicyFacts(
+      Buffer.from(samplePolicy("pvt-car-satp-tata-aig")),
+      {
+        llm: fakeLlm(expectedAsRaw("pvt-car-satp-tata-aig")),
+        ocr: null,
+      },
+    );
     expect(out.normalized.coverGapDays).toBe(578);
     expect(out.summary.quotesVerified).toBe(0);
     expect(out.warnings.join(" ")).toMatch(/OCR is not available/);

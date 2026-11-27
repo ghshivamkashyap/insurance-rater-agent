@@ -209,11 +209,15 @@ export function RunView({ id }: { id: string }) {
               <CardHeader>
                 <CardTitle>Policy facts</CardTitle>
                 <CardDescription>
-                  What was read from the policy (with page and quote) and what was derived from it.
+                  What was read from the policy (with page and quote) and what
+                  was derived from it.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <FactsTable facts={result.facts} policyId={policy?.id ?? null} />
+                <FactsTable
+                  facts={result.facts}
+                  policyId={policy?.id ?? null}
+                />
               </CardContent>
             </Card>
           )}

@@ -1,0 +1,249 @@
+{
+  "recordedAt": "2026-11-27T17:29:11.609Z",
+  "model": "gemini-3.5-flash-lite",
+  "thinkingLevel": "LOW",
+  "promptVersion": "2026-11-27.1",
+  "durationMs": 6269,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "outcome": "ok",
+      "ms": 6168
+    }
+  ],
+  "raw": {
+    "insurer": {
+      "value": "Go Digit General Insurance Ltd.",
+      "page": 1,
+      "quote": "Go Digit General Insurance Ltd.",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousInsurer": {
+      "value": "Go Digit General Insurance Limited",
+      "page": 2,
+      "quote": "Go Digit General Insurance Limited",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyType": {
+      "value": "Digit Private Car Liability Only Policy",
+      "page": 1,
+      "quote": "Digit Private Car Liability Only Policy",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleClass": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "vehicleMake": {
+      "value": "HYUNDAI",
+      "page": 1,
+      "quote": "HYUNDAI",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleModel": {
+      "value": "SANTRO NEW",
+      "page": 1,
+      "quote": "SANTRO NEW/1.1MT CORPORATE",
+      "confidence": 0.9,
+      "status": "found",
+      "note": null
+    },
+    "variant": {
+      "value": "1.1MT CORPORATE",
+      "page": 1,
+      "quote": "SANTRO NEW/1.1MT CORPORATE",
+      "confidence": 0.9,
+      "status": "found",
+      "note": null
+    },
+    "bodyType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "fuelType": {
+      "value": "Petrol",
+      "page": 1,
+      "quote": "Petrol",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "cubicCapacity": {
+      "value": "1086 CC",
+      "page": 1,
+      "quote": "1086 CC",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "manufactureYear": {
+      "value": "0001-01-01",
+      "page": 1,
+      "quote": "0001-01-01",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "registrationDate": {
+      "value": "2019",
+      "page": 1,
+      "quote": "2019",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "registrationNumber": {
+      "value": "UP78FZ1372",
+      "page": 1,
+      "quote": "UP78FZ1372",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "rtoLocation": {
+      "value": "Kanpur,UTTAR PRADESH",
+      "page": 1,
+      "quote": "Kanpur,UTTAR PRADESH",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "ncbPercent": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "previousNcbPercent": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "policyStartDate": {
+      "value": "25-Mar-2026",
+      "page": 1,
+      "quote": "25-Mar-2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyEndDate": {
+      "value": "24-Mar-2027",
+      "page": 1,
+      "quote": "24-Mar-2027",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "issueDate": {
+      "value": "24-Mar-2026",
+      "page": 1,
+      "quote": "24-Mar-2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyStartDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "previousPolicyEndDate": {
+      "value": "24-Mar-2026",
+      "page": 2,
+      "quote": "24-Mar-2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "odPremium": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "tpPremium": {
+      "value": "3416.00",
+      "page": 2,
+      "quote": "3416.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "netPremium": {
+      "value": "3466.00",
+      "page": 2,
+      "quote": "3466.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "gst": {
+      "value": "623.88",
+      "page": 2,
+      "quote": "623.88",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "totalPremium": {
+      "value": "4089.88",
+      "page": 2,
+      "quote": "4089.88",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "paOwnerDriver": {
+      "value": "--",
+      "page": 2,
+      "quote": "--",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "addOnCovers": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    }
+  }
+}

@@ -93,14 +93,18 @@ class Worker {
         rulesVersion: RULES_VERSION,
         extraction,
       });
-      log(`run ${id} done: ${result.overallState} (${extraction.model}, ${extraction.quotesVerified}/${extraction.quotesChecked} quotes verified)`);
+      log(
+        `run ${id} done: ${result.overallState} (${extraction.model}, ${extraction.quotesVerified}/${extraction.quotesChecked} quotes verified)`,
+      );
     } catch (err) {
       if (err instanceof ServiceBusyError) {
         const delayMin = AUTO_RETRY_DELAYS_MIN[run.autoRetries ?? 0];
         const attempts = { attempts: err.attempts };
         if (delayMin != null) {
           const retryAt = new Date(Date.now() + delayMin * 60_000);
-          log(`run ${id}: AI service busy, retry #${(run.autoRetries ?? 0) + 1} at ${retryAt.toISOString()}`);
+          log(
+            `run ${id}: AI service busy, retry #${(run.autoRetries ?? 0) + 1} at ${retryAt.toISOString()}`,
+          );
           await repo
             .deferRun(
               run._id,
@@ -111,11 +115,13 @@ class Worker {
             .catch((e) => log(`could not defer run ${id}: ${e}`));
           return;
         }
-        log(`run ${id}: AI service still busy after ${AUTO_RETRY_DELAYS_MIN.length} automatic retries`);
+        log(
+          `run ${id}: AI service still busy after ${AUTO_RETRY_DELAYS_MIN.length} automatic retries`,
+        );
         await repo
           .failRun(
             run._id,
-            "The AI extraction service (Gemini) stayed busy through several automatic retries. Use \"Re-run\" later.",
+            'The AI extraction service (Gemini) stayed busy through several automatic retries. Use "Re-run" later.',
             attempts,
           )
           .catch((e) => log(`could not mark run ${id} failed: ${e}`));

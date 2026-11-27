@@ -227,7 +227,11 @@ export class Repository {
     return this.runs.findOneAndUpdate(
       {
         status: "queued",
-        $or: [{ retryAt: null }, { retryAt: { $exists: false } }, { retryAt: { $lte: now } }],
+        $or: [
+          { retryAt: null },
+          { retryAt: { $exists: false } },
+          { retryAt: { $lte: now } },
+        ],
       },
       {
         $set: {
@@ -246,7 +250,12 @@ export class Repository {
    * Puts a processing run back in the queue to be retried at `retryAt` (the AI service was busy).
    * `reason` is shown to the user while the run waits.
    */
-  async deferRun(id: ObjectId, retryAt: Date, reason: string, extraction?: unknown): Promise<void> {
+  async deferRun(
+    id: ObjectId,
+    retryAt: Date,
+    reason: string,
+    extraction?: unknown,
+  ): Promise<void> {
     const now = new Date();
     await this.runs.updateOne(
       { _id: id },
@@ -256,7 +265,9 @@ export class Repository {
           retryAt,
           error: reason,
           "meta.startedAt": null,
-          ...(extraction !== undefined ? { "meta.extraction": extraction } : {}),
+          ...(extraction !== undefined
+            ? { "meta.extraction": extraction }
+            : {}),
           updatedAt: now,
         },
         $inc: { autoRetries: 1 },
@@ -295,7 +306,11 @@ export class Repository {
     );
   }
 
-  async failRun(id: ObjectId, error: string, extraction?: unknown): Promise<void> {
+  async failRun(
+    id: ObjectId,
+    error: string,
+    extraction?: unknown,
+  ): Promise<void> {
     const now = new Date();
     await this.runs.updateOne(
       { _id: id },
@@ -305,7 +320,9 @@ export class Repository {
           error,
           retryAt: null,
           "meta.finishedAt": now,
-          ...(extraction !== undefined ? { "meta.extraction": extraction } : {}),
+          ...(extraction !== undefined
+            ? { "meta.extraction": extraction }
+            : {}),
           updatedAt: now,
         },
       },

@@ -1,0 +1,257 @@
+{
+  "recordedAt": "2026-11-27T17:31:01.667Z",
+  "model": "gemini-3.5-flash-lite",
+  "thinkingLevel": "LOW",
+  "promptVersion": "2026-11-27.2",
+  "durationMs": 33558,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "outcome": "busy",
+      "status": 503,
+      "message": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
+      "ms": 9503
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 2,
+      "outcome": "ok",
+      "ms": 13626
+    }
+  ],
+  "raw": {
+    "insurer": {
+      "value": "HDFC ERGO General Insurance Company Limited",
+      "page": 1,
+      "quote": "HDFC ERGO General Insurance Company Limited",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousInsurer": {
+      "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
+      "page": 1,
+      "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD.",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyType": {
+      "value": "PRIVATE CAR COMPREHENSIVE POLICY",
+      "page": 1,
+      "quote": "PRIVATE CAR COMPREHENSIVE POLICY",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleClass": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "vehicleMake": {
+      "value": "MAHINDRA",
+      "page": 1,
+      "quote": "MAHINDRA",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleModel": {
+      "value": "BOLERO NEO-N10 (R)",
+      "page": 1,
+      "quote": "BOLERO NEO-N10 (R)",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "variant": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "bodyType": {
+      "value": "SUV",
+      "page": 1,
+      "quote": "Body Type SUV",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "fuelType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "cubicCapacity": {
+      "value": "1493",
+      "page": 1,
+      "quote": "Cubic Capacity /Watts 1493",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "manufactureYear": {
+      "value": "2023",
+      "page": 1,
+      "quote": "Year of Manufacture 2023",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "registrationDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "registrationNumber": {
+      "value": "HR-26-FB-8239",
+      "page": 1,
+      "quote": "HR-26-FB-8239",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "rtoLocation": {
+      "value": "GURGAON",
+      "page": 1,
+      "quote": "RTO GURGAON",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "ncbPercent": {
+      "value": "35%",
+      "page": 1,
+      "quote": "Less: No Claim Bonus (35%)",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousNcbPercent": {
+      "value": "25%",
+      "page": 1,
+      "quote": "NCB 25%",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyStartDate": {
+      "value": "29/03/2026",
+      "page": 1,
+      "quote": "From 29 Mar, 2026 00:01 hrs",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyEndDate": {
+      "value": "28 Mar, 2027 23:59",
+      "page": 1,
+      "quote": "To 28 Mar, 2027 23:59",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "issueDate": {
+      "value": "26/03/2026",
+      "page": 1,
+      "quote": "Issuance Date 26/03/2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyStartDate": {
+      "value": "29/03/2025",
+      "page": 1,
+      "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD.",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyEndDate": {
+      "value": "28/03/2026",
+      "page": 1,
+      "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD.",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "odPremium": {
+      "value": "8053",
+      "page": 1,
+      "quote": "Net Own Damage Premium (a) 8053",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "tpPremium": {
+      "value": "3416",
+      "page": 1,
+      "quote": "Basic Third Party Liability 3416",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "netPremium": {
+      "value": "11869",
+      "page": 1,
+      "quote": "Total Package Premium (a+b) 11869",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "gst": {
+      "value": "2136",
+      "page": 1,
+      "quote": "Integrated Tax 18% 2136",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "totalPremium": {
+      "value": "14005",
+      "page": 1,
+      "quote": "Total Premium 14005",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "paOwnerDriver": {
+      "value": "1,000",
+      "page": 1,
+      "quote": "Compulsory Deductible (IMT-22) 1,000",
+      "confidence": 0.5,
+      "status": "uncertain",
+      "note": "Uncertain if Compulsory Deductible maps to paOwnerDriver label in table context"
+    },
+    "addOnCovers": {
+      "value": "Zero Depreciation, Engine and Gear box Protection, Cost of Consumables, Return to Invoice - A Purchase Invoice Value -, Emergency Assistance Wider, Loss of Personal Belonging, Enhanced Roadside Assistance Cover",
+      "page": 1,
+      "quote": "Zero Depreciation, Engine and Gear box Protection, Cost of Consumables, Return to Invoice - A Purchase Invoice Value -, Emergency Assistance Wider, Loss of Personal Belonging, Enhanced Roadside Assistance Cover",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    }
+  }
+}

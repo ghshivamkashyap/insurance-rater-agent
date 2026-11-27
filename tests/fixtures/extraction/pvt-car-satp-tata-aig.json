@@ -1,0 +1,249 @@
+{
+  "recordedAt": "2026-11-27T17:29:36.993Z",
+  "model": "gemini-3.5-flash-lite",
+  "thinkingLevel": "LOW",
+  "promptVersion": "2026-11-27.1",
+  "durationMs": 6325,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "outcome": "ok",
+      "ms": 6309
+    }
+  ],
+  "raw": {
+    "insurer": {
+      "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+      "page": 1,
+      "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousInsurer": {
+      "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
+      "page": 11,
+      "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD.",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyType": {
+      "value": "Liability Only Policy",
+      "page": 1,
+      "quote": "Auto Secure - Liability Only Policy",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleClass": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "vehicleMake": {
+      "value": "MARUTI",
+      "page": 4,
+      "quote": "MARUTI / ZEN ESTILO /",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleModel": {
+      "value": "ZEN ESTILO",
+      "page": 4,
+      "quote": "MARUTI / ZEN ESTILO /",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "variant": {
+      "value": "LXI CNG",
+      "page": 4,
+      "quote": "LXI CNG",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "bodyType": {
+      "value": "HATCH BACK",
+      "page": 4,
+      "quote": "HATCH BACK",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "fuelType": {
+      "value": "CNG",
+      "page": 4,
+      "quote": "CNG",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "cubicCapacity": {
+      "value": "998",
+      "page": 4,
+      "quote": "998",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "manufactureYear": {
+      "value": "2011",
+      "page": 4,
+      "quote": "2011",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "registrationDate": {
+      "value": "02/11/2011",
+      "page": 4,
+      "quote": "02/11/2011",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "registrationNumber": {
+      "value": "DL 9C AB 2893",
+      "page": 4,
+      "quote": "DL 9C AB 2893",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "rtoLocation": {
+      "value": "DELHI",
+      "page": 4,
+      "quote": "DELHI",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "ncbPercent": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "previousNcbPercent": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "policyStartDate": {
+      "value": "01/04/2026",
+      "page": 1,
+      "quote": "01/04/2026 (00:00 Hrs)",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyEndDate": {
+      "value": "31/03/2027",
+      "page": 1,
+      "quote": "31/03/2027 (Midnight)",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "issueDate": {
+      "value": "31/03/2026",
+      "page": 10,
+      "quote": "31/03/2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyStartDate": {
+      "value": "31/08/2023",
+      "page": 11,
+      "quote": "OD Cover Period: 31/08/2023(00:00 Hrs) to 30/08/2024(Midnight)",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyEndDate": {
+      "value": "30/08/2024",
+      "page": 11,
+      "quote": "2. Date of Expiry: 30/08/2024",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyType": {
+      "value": "Package",
+      "page": 11,
+      "quote": "3. Type of Cover: Package",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "odPremium": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "tpPremium": {
+      "value": "2094",
+      "page": 5,
+      "quote": "Basic TP premium 2094",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "netPremium": {
+      "value": "2154",
+      "page": 5,
+      "quote": "Net Premium (B) 2154",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "gst": {
+      "value": "388.00",
+      "page": 5,
+      "quote": "IGST@18% 388.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "totalPremium": {
+      "value": "2542",
+      "page": 5,
+      "quote": "Total Policy Premium 2542",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "paOwnerDriver": {
+      "value": "NA",
+      "page": 1,
+      "quote": "Compulsory PA Cover for Owner-Driver NA NA",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "addOnCovers": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    }
+  }
+}

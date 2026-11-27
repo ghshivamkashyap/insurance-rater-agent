@@ -23,7 +23,9 @@ export const SAMPLE_FACTS_FILE: Record<SampleName, string> = {
 };
 
 export function samplePolicy(name: SampleName): Uint8Array {
-  return new Uint8Array(readFileSync(path.join(REFERENCE_DIR, "sample-policies", `${name}.pdf`)));
+  return new Uint8Array(
+    readFileSync(path.join(REFERENCE_DIR, "sample-policies", `${name}.pdf`)),
+  );
 }
 
 interface ExpectedField {
@@ -46,8 +48,16 @@ const ALIASES: Record<string, string[]> = {
  * i.e. what a perfect extraction of the sample looks like.
  */
 export function expectedAsRaw(name: SampleName): RawExtraction {
-  const j = JSON.parse(readFileSync(path.join(FIXTURES, "expected-facts", `${SAMPLE_FACTS_FILE[name]}.json`), "utf8"));
-  const all: Record<string, ExpectedField> = { ...j.fields, ...j.fields.premium };
+  const j = JSON.parse(
+    readFileSync(
+      path.join(FIXTURES, "expected-facts", `${SAMPLE_FACTS_FILE[name]}.json`),
+      "utf8",
+    ),
+  );
+  const all: Record<string, ExpectedField> = {
+    ...j.fields,
+    ...j.fields.premium,
+  };
   const raw = {} as Record<string, RawField>;
   for (const f of FIELD_NAMES) {
     const e = (ALIASES[f] ?? [f]).map((k) => all[k]).find(Boolean);
@@ -61,19 +71,34 @@ export function expectedAsRaw(name: SampleName): RawExtraction {
             status: e.status,
             note: e.note ?? null,
           }
-        : { value: null, page: null, quote: null, confidence: 0.9, status: "not_found", note: null };
+        : {
+            value: null,
+            page: null,
+            quote: null,
+            confidence: 0.9,
+            status: "not_found",
+            note: null,
+          };
   }
   return raw as RawExtraction;
 }
 
 /** A fake LLM that returns a fixed extraction (no network). */
-export function fakeLlm(raw: RawExtraction, model = "fake-model"): LlmExtractor & { calls: number } {
+export function fakeLlm(
+  raw: RawExtraction,
+  model = "fake-model",
+): LlmExtractor & { calls: number } {
   return {
     provider: "fake",
     calls: 0,
     async extract(): Promise<LlmResult> {
       this.calls++;
-      return { provider: "fake", model, raw, attempts: [{ model, attempt: 1, outcome: "ok", ms: 1 }] };
+      return {
+        provider: "fake",
+        model,
+        raw,
+        attempts: [{ model, attempt: 1, outcome: "ok", ms: 1 }],
+      };
     },
   };
 }
@@ -85,7 +110,10 @@ export function fixtureOcr(name: SampleName): OcrFn & { requested: number[] } {
     requested.push(...pages);
     const out = new Map<number, string>();
     for (const p of pages) {
-      const file = [`${name}-${p}.txt`, `${name}-${String(p).padStart(2, "0")}.txt`]
+      const file = [
+        `${name}-${p}.txt`,
+        `${name}-${String(p).padStart(2, "0")}.txt`,
+      ]
         .map((f) => path.join(FIXTURES, "ocr", f))
         .find((f) => existsSync(f));
       if (file) out.set(p, readFileSync(file, "utf8"));

@@ -1,6 +1,10 @@
 import { ApiError } from "@google/genai";
 import { describe, expect, it } from "vitest";
-import { GeminiExtractor, ServiceBusyError, type GenerateFn } from "@/lib/extract/gemini";
+import {
+  GeminiExtractor,
+  ServiceBusyError,
+  type GenerateFn,
+} from "@/lib/extract/gemini";
 import { parseRawExtraction } from "@/lib/extract/schema";
 import { expectedAsRaw } from "./helpers";
 
@@ -20,11 +24,21 @@ function scripted(steps: (Error | string)[]) {
   return { generate, calls };
 }
 
-const busy = () => new ApiError({ message: "This model is currently experiencing high demand", status: 503 });
+const busy = () =>
+  new ApiError({
+    message: "This model is currently experiencing high demand",
+    status: 503,
+  });
 const noSleep = async () => undefined;
 
 function extractor(generate: GenerateFn, models = ["model-a", "model-b"]) {
-  return new GeminiExtractor({ apiKey: "test", models, attemptsPerModel: 3, generate, sleep: noSleep });
+  return new GeminiExtractor({
+    apiKey: "test",
+    models,
+    attemptsPerModel: 3,
+    generate,
+    sleep: noSleep,
+  });
 }
 
 describe("GeminiExtractor retries and fallback", () => {
@@ -44,7 +58,10 @@ describe("GeminiExtractor retries and fallback", () => {
   });
 
   it("skips a model that rejects the request (e.g. 404 unknown model) without retrying it", async () => {
-    const t = scripted([new ApiError({ message: "model not found", status: 404 }), goodReply]);
+    const t = scripted([
+      new ApiError({ message: "model not found", status: 404 }),
+      goodReply,
+    ]);
     const r = await extractor(t.generate).extract(pdf, "prompt");
     expect(t.calls).toEqual(["model-a", "model-b"]);
     expect(r.attempts[0]).toMatchObject({ outcome: "rejected", status: 404 });
@@ -54,7 +71,11 @@ describe("GeminiExtractor retries and fallback", () => {
     const t = scripted(["not json", '{"insurer": 1}', goodReply]);
     const r = await extractor(t.generate).extract(pdf, "prompt");
     expect(t.calls).toEqual(["model-a", "model-a", "model-b"]);
-    expect(r.attempts.map((a) => a.outcome)).toEqual(["invalid_reply", "invalid_reply", "ok"]);
+    expect(r.attempts.map((a) => a.outcome)).toEqual([
+      "invalid_reply",
+      "invalid_reply",
+      "ok",
+    ]);
   });
 
   it("does not retry a model whose daily quota is used up, and says so when every model is out of quota", async () => {
@@ -74,7 +95,10 @@ describe("GeminiExtractor retries and fallback", () => {
   });
 
   it("treats a local SDK/argument error as a rejection, not as 'busy'", async () => {
-    const t = scripted([new Error("model is required and must be a string"), goodReply]);
+    const t = scripted([
+      new Error("model is required and must be a string"),
+      goodReply,
+    ]);
     const r = await extractor(t.generate).extract(pdf, "prompt");
     expect(r.attempts[0].outcome).toBe("rejected");
     expect(t.calls).toEqual(["model-a", "model-b"]);
@@ -95,23 +119,39 @@ describe("GeminiExtractor retries and fallback", () => {
       seen = config;
       return { text: goodReply };
     };
-    await new GeminiExtractor({ apiKey: "k", models: ["gemini-3.5-flash"], generate, sleep: noSleep }).extract(pdf, "p");
+    await new GeminiExtractor({
+      apiKey: "k",
+      models: ["gemini-3.5-flash"],
+      generate,
+      sleep: noSleep,
+    }).extract(pdf, "p");
     expect(seen.temperature).toBe(0);
     expect(seen.responseMimeType).toBe("application/json");
-    expect(seen.responseJsonSchema).toBeTruthy();
+    expect(seen.responseSchema).toBeTruthy();
     expect(seen.thinkingConfig).toEqual({ thinkingLevel: "LOW" });
   });
 });
 
 describe("parseRawExtraction", () => {
   it("accepts a fenced JSON reply", () => {
-    expect(parseRawExtraction("```json\n" + goodReply + "\n```").insurer.value).toBe("Go Digit General Insurance Ltd.");
+    expect(
+      parseRawExtraction("```json\n" + goodReply + "\n```").insurer.value,
+    ).toBe("Go Digit General Insurance Ltd.");
   });
 
   it("downgrades 'found' with an empty value to not_found", () => {
     const raw = JSON.parse(goodReply);
-    raw.fuelType = { value: "  ", page: 1, quote: null, confidence: 0.5, status: "found" };
-    expect(parseRawExtraction(JSON.stringify(raw)).fuelType).toMatchObject({ value: null, status: "not_found" });
+    raw.fuelType = {
+      value: "  ",
+      page: 1,
+      quote: null,
+      confidence: 0.5,
+      status: "found",
+    };
+    expect(parseRawExtraction(JSON.stringify(raw)).fuelType).toMatchObject({
+      value: null,
+      status: "not_found",
+    });
   });
 
   it("rejects a reply missing fields", () => {

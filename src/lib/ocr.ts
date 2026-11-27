@@ -16,10 +16,15 @@ export function toolAvailable(cmd: "tesseract" | "pdftoppm"): Promise<boolean> {
   let p = cache.get(cmd);
   if (!p) {
     p = new Promise((resolve) => {
-      execFile(cmd, [cmd === "pdftoppm" ? "-v" : "--version"], { timeout: 5_000, windowsHide: true }, (err) => {
-        // pdftoppm -v exits 0 on most builds but older ones exit 99; only "not found" means unavailable.
-        resolve(!err || (err as NodeJS.ErrnoException).code !== "ENOENT");
-      });
+      execFile(
+        cmd,
+        [cmd === "pdftoppm" ? "-v" : "--version"],
+        { timeout: 5_000, windowsHide: true },
+        (err) => {
+          // pdftoppm -v exits 0 on most builds but older ones exit 99; only "not found" means unavailable.
+          resolve(!err || (err as NodeJS.ErrnoException).code !== "ENOENT");
+        },
+      );
     });
     cache.set(cmd, p);
   }
@@ -30,12 +35,18 @@ export async function ocrAvailable(): Promise<{
   tesseract: boolean;
   pdftoppm: boolean;
 }> {
-  const [tesseract, pdftoppm] = await Promise.all([toolAvailable("tesseract"), toolAvailable("pdftoppm")]);
+  const [tesseract, pdftoppm] = await Promise.all([
+    toolAvailable("tesseract"),
+    toolAvailable("pdftoppm"),
+  ]);
   return { tesseract, pdftoppm };
 }
 
 /** OCR selected pages of a PDF; returns page number → text. Injected into the pipeline so tests can fake it. */
-export type OcrFn = (pdf: Buffer, pageNumbers: number[]) => Promise<Map<number, string>>;
+export type OcrFn = (
+  pdf: Buffer,
+  pageNumbers: number[],
+) => Promise<Map<number, string>>;
 
 /**
  * Renders each requested page with pdftoppm (greyscale PNG) and reads it with tesseract.
@@ -56,15 +67,31 @@ export async function ocrPdfPages(
       const base = `p${p}`;
       await execFileP(
         "pdftoppm",
-        ["-f", String(p), "-l", String(p), "-r", String(dpi), "-gray", "-png", "-singlefile", "in.pdf", base],
+        [
+          "-f",
+          String(p),
+          "-l",
+          String(p),
+          "-r",
+          String(dpi),
+          "-gray",
+          "-png",
+          "-singlefile",
+          "in.pdf",
+          base,
+        ],
         { cwd: dir, timeout: timeoutMs, windowsHide: true },
       );
-      const { stdout } = await execFileP("tesseract", [`${base}.png`, "stdout", "-l", "eng"], {
-        cwd: dir,
-        timeout: timeoutMs,
-        maxBuffer: 16 * 1024 * 1024,
-        windowsHide: true,
-      });
+      const { stdout } = await execFileP(
+        "tesseract",
+        [`${base}.png`, "stdout", "-l", "eng"],
+        {
+          cwd: dir,
+          timeout: timeoutMs,
+          maxBuffer: 16 * 1024 * 1024,
+          windowsHide: true,
+        },
+      );
       out.set(p, stdout);
     }
     return out;

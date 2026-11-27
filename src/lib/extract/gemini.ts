@@ -1,6 +1,10 @@
 import { ApiError, GoogleGenAI, ThinkingLevel, type Part } from "@google/genai";
 import { UserFacingError } from "@/lib/errors";
-import { parseRawExtraction, RAW_EXTRACTION_JSON_SCHEMA, type RawExtraction } from "@/lib/extract/schema";
+import {
+  GEMINI_RESPONSE_SCHEMA,
+  parseRawExtraction,
+  type RawExtraction,
+} from "@/lib/extract/schema";
 
 /** One call to the model, kept in the run's metadata so failures are explainable. */
 export interface LlmAttempt {
@@ -18,7 +22,11 @@ export interface LlmResult {
   model: string;
   raw: RawExtraction;
   attempts: LlmAttempt[];
-  usage?: { promptTokens?: number; outputTokens?: number; totalTokens?: number };
+  usage?: {
+    promptTokens?: number;
+    outputTokens?: number;
+    totalTokens?: number;
+  };
 }
 
 /** Extraction provider boundary — swap Gemini for another provider (or a PII-masking proxy) here. */
@@ -70,7 +78,11 @@ export type GenerateFn = (req: {
   config: Record<string, unknown>;
 }) => Promise<{
   text?: string;
-  usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; totalTokenCount?: number };
+  usageMetadata?: {
+    promptTokenCount?: number;
+    candidatesTokenCount?: number;
+    totalTokenCount?: number;
+  };
 }>;
 
 /** Above this size the PDF is uploaded with the Files API instead of being sent inline (inline limit ≈ 20 MB base64). */
@@ -94,11 +106,19 @@ export class GeminiExtractor implements LlmExtractor {
     // SDK-level retries off: retries and model fallback are handled (and logged) below.
     this.ai = new GoogleGenAI({
       apiKey: opts.apiKey,
-      httpOptions: { timeout: this.o.attemptTimeoutMs, retryOptions: { attempts: 1 } },
+      httpOptions: {
+        timeout: this.o.attemptTimeoutMs,
+        retryOptions: { attempts: 1 },
+      },
     });
     this.generate =
       opts.generate ??
-      (({ model, parts, config }) => this.ai.models.generateContent({ model, contents: [{ role: "user", parts }], config }));
+      (({ model, parts, config }) =>
+        this.ai.models.generateContent({
+          model,
+          contents: [{ role: "user", parts }],
+          config,
+        }));
   }
 
   async extract(pdf: Buffer, prompt: string): Promise<LlmResult> {
@@ -109,11 +129,18 @@ export class GeminiExtractor implements LlmExtractor {
     try {
       let pdfPart: Part;
       if (pdf.byteLength <= INLINE_MAX_BYTES) {
-        pdfPart = { inlineData: { mimeType: "application/pdf", data: pdf.toString("base64") } };
+        pdfPart = {
+          inlineData: {
+            mimeType: "application/pdf",
+            data: pdf.toString("base64"),
+          },
+        };
       } else {
         const file = await this.uploadPdf(pdf);
         uploadedName = file.name;
-        pdfPart = { fileData: { fileUri: file.uri, mimeType: "application/pdf" } };
+        pdfPart = {
+          fileData: { fileUri: file.uri, mimeType: "application/pdf" },
+        };
       }
 
       for (const model of this.o.models) {
@@ -128,13 +155,18 @@ export class GeminiExtractor implements LlmExtractor {
               config: {
                 temperature: 0,
                 responseMimeType: "application/json",
-                responseJsonSchema: RAW_EXTRACTION_JSON_SCHEMA,
+                responseSchema: GEMINI_RESPONSE_SCHEMA,
                 ...this.thinkingFor(model),
               },
             });
             try {
               const raw = parseRawExtraction(res.text ?? "");
-              attempts.push({ model, attempt, outcome: "ok", ms: Date.now() - t0 });
+              attempts.push({
+                model,
+                attempt,
+                outcome: "ok",
+                ms: Date.now() - t0,
+              });
               const u = res.usageMetadata;
               return {
                 provider: this.provider,
@@ -142,7 +174,11 @@ export class GeminiExtractor implements LlmExtractor {
                 raw,
                 attempts,
                 usage: u
-                  ? { promptTokens: u.promptTokenCount, outputTokens: u.candidatesTokenCount, totalTokens: u.totalTokenCount }
+                  ? {
+                      promptTokens: u.promptTokenCount,
+                      outputTokens: u.candidatesTokenCount,
+                      totalTokens: u.totalTokenCount,
+                    }
                   : undefined,
               };
             } catch (parseErr) {
@@ -161,18 +197,27 @@ export class GeminiExtractor implements LlmExtractor {
             attempts.push({ model, attempt, ...a, ms: Date.now() - t0 });
             // 400/403/404 or an exhausted quota: retrying the same model will not help — try the next one.
             if (a.outcome === "rejected" || a.outcome === "quota") break;
-            if (attempt < this.o.attemptsPerModel) await this.o.sleep(backoffMs(attempt));
+            if (attempt < this.o.attemptsPerModel)
+              await this.o.sleep(backoffMs(attempt));
           }
         }
         if (Date.now() - started > this.o.deadlineMs) break;
       }
     } finally {
-      if (uploadedName) await this.ai.files.delete({ name: uploadedName }).catch(() => undefined);
+      if (uploadedName)
+        await this.ai.files
+          .delete({ name: uploadedName })
+          .catch(() => undefined);
     }
 
-    const transient = attempts.some((a) => a.outcome === "busy" || a.outcome === "timeout");
+    const transient = attempts.some(
+      (a) => a.outcome === "busy" || a.outcome === "timeout",
+    );
     if (transient) {
-      throw new ServiceBusyError("The AI extraction service (Gemini) is overloaded or not responding.", attempts);
+      throw new ServiceBusyError(
+        "The AI extraction service (Gemini) is overloaded or not responding.",
+        attempts,
+      );
     }
     if (attempts.every((a) => a.outcome === "quota")) {
       throw new ExtractionFailedError(
@@ -182,7 +227,7 @@ export class GeminiExtractor implements LlmExtractor {
     }
     if (attempts.every((a) => a.outcome === "invalid_reply")) {
       throw new ExtractionFailedError(
-        "The AI extraction returned unreadable results for this document. Use \"Re-run\" to try again.",
+        'The AI extraction returned unreadable results for this document. Use "Re-run" to try again.',
         attempts,
       );
     }
@@ -194,8 +239,11 @@ export class GeminiExtractor implements LlmExtractor {
   }
 
   private thinkingFor(model: string) {
-    if (this.o.thinkingLevel === "default" || !/^gemini-3/.test(model)) return {};
-    return { thinkingConfig: { thinkingLevel: ThinkingLevel[this.o.thinkingLevel] } };
+    if (this.o.thinkingLevel === "default" || !/^gemini-3/.test(model))
+      return {};
+    return {
+      thinkingConfig: { thinkingLevel: ThinkingLevel[this.o.thinkingLevel] },
+    };
   }
 
   /** Files API upload for large PDFs; waits until Google has processed the file. Deleted after the call. */
@@ -209,29 +257,45 @@ export class GeminiExtractor implements LlmExtractor {
       file = await this.ai.files.get({ name: file.name });
     }
     if (!file.name || !file.uri || file.state === "FAILED") {
-      throw new UserFacingError("The PDF could not be uploaded to the AI extraction service.");
+      throw new UserFacingError(
+        "The PDF could not be uploaded to the AI extraction service.",
+      );
     }
     return { name: file.name, uri: file.uri };
   }
 }
 
-function classify(err: unknown): Pick<LlmAttempt, "outcome" | "status" | "message"> {
+function classify(
+  err: unknown,
+): Pick<LlmAttempt, "outcome" | "status" | "message"> {
   const message = String((err as Error)?.message ?? err).slice(0, 300);
   if (err instanceof ApiError) {
     const status = err.status;
     // 429 is either a short rate limit (retry) or an exhausted quota such as the free tier's per-day limit (don't).
-    if (status === 429 && /quota|PerDay|RESOURCE_EXHAUSTED.*free_tier/i.test(err.message)) {
+    if (
+      status === 429 &&
+      /quota|PerDay|RESOURCE_EXHAUSTED.*free_tier/i.test(err.message)
+    ) {
       return { outcome: "quota", status, message };
     }
-    if (status === 429 || status === 408 || status >= 500) return { outcome: "busy", status, message };
+    if (status === 429 || status === 408 || status >= 500)
+      return { outcome: "busy", status, message };
     return { outcome: "rejected", status, message };
   }
   const name = (err as { name?: string })?.name ?? "";
-  if (name === "AbortError" || name === "TimeoutError" || /timed? ?out|aborted/i.test(message)) {
+  if (
+    name === "AbortError" ||
+    name === "TimeoutError" ||
+    /timed? ?out|aborted/i.test(message)
+  ) {
     return { outcome: "timeout", message };
   }
   // Network failures (DNS, reset, refused) are transient; anything else (e.g. SDK argument validation) is not.
-  if (/fetch failed|network|socket|ECONN|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|EPIPE/i.test(`${message} ${String((err as { cause?: unknown })?.cause ?? "")}`)) {
+  if (
+    /fetch failed|network|socket|ECONN|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|EPIPE/i.test(
+      `${message} ${String((err as { cause?: unknown })?.cause ?? "")}`,
+    )
+  ) {
     return { outcome: "busy", message };
   }
   return { outcome: "rejected", message };

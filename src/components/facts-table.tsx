@@ -1,7 +1,14 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { FIELD_LABELS } from "@/lib/extract/fields";
 import { cn } from "@/lib/utils";
 import type { Fact } from "@/lib/types";
@@ -52,8 +59,17 @@ function show(v: unknown): string {
   return String(v);
 }
 
-export function FactsTable({ facts, policyId }: { facts: Record<string, Fact>; policyId: string | null }) {
-  const keys = [...ORDER.filter((k) => k in facts), ...Object.keys(facts).filter((k) => !ORDER.includes(k))];
+export function FactsTable({
+  facts,
+  policyId,
+}: {
+  facts: Record<string, Fact>;
+  policyId: string | null;
+}) {
+  const keys = [
+    ...ORDER.filter((k) => k in facts),
+    ...Object.keys(facts).filter((k) => !ORDER.includes(k)),
+  ];
   return (
     <div className="overflow-x-auto">
       <Table>
@@ -71,21 +87,46 @@ export function FactsTable({ facts, policyId }: { facts: Record<string, Fact>; p
             const f = facts[k];
             const c = f.citation?.kind === "policy" ? f.citation : null;
             return (
-              <TableRow key={k} className={cn(f.status === "not_found" && "text-muted-foreground")}>
-                <TableCell className="font-medium whitespace-nowrap">{FIELD_LABELS[k] ?? k}</TableCell>
-                <TableCell className="max-w-56 whitespace-normal">{f.source === "extracted" ? (f.raw ?? "—") : "—"}</TableCell>
+              <TableRow
+                key={k}
+                className={cn(
+                  f.status === "not_found" && "text-muted-foreground",
+                )}
+              >
+                <TableCell className="font-medium whitespace-nowrap">
+                  {FIELD_LABELS[k] ?? k}
+                </TableCell>
+                <TableCell className="max-w-56 whitespace-normal">
+                  {f.source === "extracted" ? (f.raw ?? "—") : "—"}
+                </TableCell>
                 <TableCell className="max-w-56 whitespace-normal">
                   <span className="font-mono text-xs">{show(f.value)}</span>
                   {f.status === "uncertain" && (
-                    <Badge className="ml-2 bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200">uncertain</Badge>
+                    <Badge className="ml-2 bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                      uncertain
+                    </Badge>
                   )}
-                  {f.note && <p className="mt-1 text-xs text-muted-foreground">{f.note}</p>}
+                  {f.note && (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {f.note}
+                    </p>
+                  )}
                 </TableCell>
                 <TableCell className="whitespace-nowrap">
                   {f.source === "derived" ? (
-                    <span className="text-xs text-muted-foreground">derived from {f.derivedFrom?.map((d) => FIELD_LABELS[d] ?? d).join(", ")}</span>
+                    <span className="text-xs text-muted-foreground">
+                      derived from{" "}
+                      {f.derivedFrom
+                        ?.map((d) => FIELD_LABELS[d] ?? d)
+                        .join(", ")}
+                    </span>
                   ) : c && policyId ? (
-                    <a className="text-sm underline-offset-4 hover:underline" href={`/api/files/${policyId}#page=${c.page}`} target="_blank" rel="noreferrer">
+                    <a
+                      className="text-sm underline-offset-4 hover:underline"
+                      href={`/api/files/${policyId}#page=${c.page}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       page {c.page}
                     </a>
                   ) : f.status === "not_found" ? (
@@ -98,8 +139,16 @@ export function FactsTable({ facts, policyId }: { facts: Record<string, Fact>; p
                   {c ? (
                     <span className="flex items-start gap-1.5">
                       <span
-                        title={c.quoteVerified ? `verified in the ${c.verifiedBy === "ocr" ? "OCR" : "PDF"} text` : "not verified against the page text"}
-                        className={c.quoteVerified ? "text-emerald-600" : "text-amber-600"}
+                        title={
+                          c.quoteVerified
+                            ? `verified in the ${c.verifiedBy === "ocr" ? "OCR" : "PDF"} text`
+                            : "not verified against the page text"
+                        }
+                        className={
+                          c.quoteVerified
+                            ? "text-emerald-600"
+                            : "text-amber-600"
+                        }
                       >
                         {c.quoteVerified ? "✓" : "?"}
                       </span>
@@ -115,7 +164,8 @@ export function FactsTable({ facts, policyId }: { facts: Record<string, Fact>; p
         </TableBody>
       </Table>
       <p className="mt-2 text-xs text-muted-foreground">
-        ✓ quote found in the page text (PDF text layer or OCR) · ? not verified (e.g. scanned page without OCR, or faint print)
+        ✓ quote found in the page text (PDF text layer or OCR) · ? not verified
+        (e.g. scanned page without OCR, or faint print)
       </p>
     </div>
   );

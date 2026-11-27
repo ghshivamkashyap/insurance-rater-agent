@@ -15,9 +15,9 @@ services:
       - key: GEMINI_API_KEY # enter in the Render dashboard, never commit
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-3.5-flash
+        value: gemini-3.5-flash-lite
       - key: GEMINI_FALLBACK_MODELS
-        value: gemini-3.8-flash,gemini-3.5-flash-lite
+        value: gemini-3.5-flash,gemini-3.8-flash
       - key: GEMINI_THINKING_LEVEL
         value: LOW
       - key: MAX_UPLOAD_MB

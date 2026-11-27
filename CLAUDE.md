@@ -418,8 +418,16 @@ Commit at the end of each milestone. Run `npm test` and `npm run build` before e
 - Page text: unpdf text layer; OCR (pdftoppm 300 dpi + tesseract) for pages without text; graceful when OCR is missing.
 - Gemini structured extraction (zod → response schema, temperature 0, timeout), quote verification, normalization.
   **Availability is the main risk** (see §17): retry 429/503 with backoff, then fall back through a model list
-  (e.g. gemini-3.5-flash → gemini-2.5-flash → …), then OCR-text-only extraction; record which model answered in `run.meta`.
+  (gemini-3.5-flash-lite → gemini-3.5-flash → gemini-3.8-flash), then OCR-text-only extraction; record which model answered in `run.meta`.
   The job timeout (`JOB_TIMEOUT_MS`, 8 min) must cover the retries.
+
+> **M2 done** (code + tests; live-verified on the 4 samples). `src/lib/extract/`: fields/prompt/schema → Gemini
+> (`gemini.ts`: per-model retries for 503/timeout, no retry on quota 429, model fallback, `ServiceBusyError` → worker
+> auto-retries the run after 3/10/20 min) → OCR of cited scanned pages only → `verify.ts` → `normalize.ts` (+ derived
+> rtoCode/state/businessType/coverGapDays/vehicleAgeYears). Deterministic guards for real model mistakes: not_found
+> clears value; OD premium quoted from a "basic" line → uncertain; PA owner-driver quote must mention PA.
+> Recorded real replies: `tests/fixtures/extraction/*.json` (replayed offline by `tests/extraction-fixtures.test.ts`).
+> 107 tests. The OCR-text-only extraction fallback is **not** built (deferred; the retry/fallback/auto-retry chain covers overload).
 - Known model error to guard against: HDFC "NCB 25%" (previous policy) returned instead of "No Claim Bonus (35%)" (this policy).
 - Choose and pin `GEMINI_MODEL` by running the 4 samples against `tests/fixtures/expected-facts/` (accuracy first, then latency).
 - Record live outputs as `tests/fixtures/extraction/*.json`. Tests: normalization, quote verification, reply parsing — no live calls.
@@ -481,6 +489,9 @@ On the live URL, test at least one PDF that is **not** in the samples, one non-m
 | 2026-11-27 | Next.js 16.4 template defaults kept (`cacheComponents`, `partialPrefetching`, Turbopack); shadcn `base-nova` style (Base UI) | Pages are static shells + client SWR fetching, which fits Cache Components |
 | 2026-11-27 | Prettier (defaults) added and applied | User's editor formats on save with Prettier defaults; keeps diffs clean |
 | 2026-11-27 | Upload rate limit 30/hour/IP (Mongo TTL counter) | Protects the Gemini quota |
+| 2026-11-27 | **Extraction model: `gemini-3.5-flash-lite`** (fallbacks `gemini-3.5-flash`, `gemini-3.8-flash`), thinking LOW | Live run on the 4 samples: all 44 brokerage-relevant facts correct, 6–8 s per PDF (3.5-flash: 1–3 min and often overloaded); separate free-tier quota |
+| 2026-11-27 | Gemini response schema written in Gemini's native format (`responseSchema`, `nullable: true`), not zod's JSON Schema | zod emits `anyOf` for nullables → flash-lite 400 "too many states"; zod remains the validator |
+| 2026-11-27 | Busy AI service → run waits and auto-retries (3/10/20 min) instead of failing; quota exhausted → clear failure | Free tier overload is frequent; retrying a daily quota only burns more quota |
 
 ---
 

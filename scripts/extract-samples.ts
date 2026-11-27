@@ -3,7 +3,7 @@
  * replies in tests/fixtures/extraction/<sample>.json and compares the normalised facts with the
  * hand-transcribed expected facts.
  *
- *   npx tsx scripts/extract-samples.ts [--model gemini-3.5-flash] [--fallback gemini-2.5-flash]
+ *   npx tsx scripts/extract-samples.ts [--model gemini-3.5-flash-lite] [--fallback gemini-3.5-flash,gemini-3.8-flash]
  *                                      [--thinking LOW|MINIMAL|MEDIUM|HIGH|default] [--only digit,tata] [--no-save]
  *
  * Reads GEMINI_API_KEY from .env.local. Sends the (synthetic, de-identified) sample PDFs to Google.
@@ -11,7 +11,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { extractPolicyFacts } from "@/lib/extract";
-import { GeminiExtractor, ServiceBusyError, type LlmAttempt } from "@/lib/extract/gemini";
+import {
+  GeminiExtractor,
+  ServiceBusyError,
+  type LlmAttempt,
+} from "@/lib/extract/gemini";
 import { normalizeFacts, type NormalizedFacts } from "@/lib/extract/normalize";
 import { PROMPT_VERSION } from "@/lib/extract/prompt";
 import { expectedAsRaw, samplePolicy, type SampleName } from "../tests/helpers";
@@ -29,8 +33,12 @@ const env = Object.fromEntries(
 if (!env.GEMINI_API_KEY)
   throw new Error("GEMINI_API_KEY missing in .env.local");
 
-const model = arg("model") || env.GEMINI_MODEL || "gemini-3.5-flash";
-const fallback = (arg("fallback") || env.GEMINI_FALLBACK_MODELS || "gemini-3.8-flash")
+const model = arg("model") || env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const fallback = (
+  arg("fallback") ||
+  env.GEMINI_FALLBACK_MODELS ||
+  "gemini-3.8-flash"
+)
   .split(",")
   .filter(Boolean);
 const thinking = (arg("thinking") ?? "LOW") as "LOW";

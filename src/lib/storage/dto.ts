@@ -65,7 +65,9 @@ export function toRunSummary(r: RunDoc) {
     error: r.error,
     retryAt: iso(r.retryAt),
     insurer: insurer?.raw ?? (insurer?.value as string | undefined) ?? null,
-    policyType: policyType ? (POLICY_TYPE_LABEL[policyType] ?? policyType) : null,
+    policyType: policyType
+      ? (POLICY_TYPE_LABEL[policyType] ?? policyType)
+      : null,
     overallState: res?.overallState ?? null,
     od: component("OD"),
     tp: component("TP"),

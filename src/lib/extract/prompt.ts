@@ -2,7 +2,7 @@ import { EXTRACTION_FIELDS } from "@/lib/extract/fields";
 import type { PageText } from "@/lib/extract/pages";
 
 /** Bump when the prompt or field list changes; stored on every run (`run.meta.promptVersion`). */
-export const PROMPT_VERSION = "2026-11-27.1";
+export const PROMPT_VERSION = "2026-11-27.2";
 
 export function buildPrompt(pages: PageText[]): string {
   const withText = pages.filter((p) => p.text.trim().length > 0);

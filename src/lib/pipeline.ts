@@ -1,6 +1,10 @@
 import { getEnv } from "@/lib/env";
 import { UserFacingError } from "@/lib/errors";
-import { extractPolicyFacts, type ExtractDeps, type ExtractionSummary } from "@/lib/extract";
+import {
+  extractPolicyFacts,
+  type ExtractDeps,
+  type ExtractionSummary,
+} from "@/lib/extract";
 import { GeminiExtractor } from "@/lib/extract/gemini";
 import { describePolicyType } from "@/lib/extract/normalize";
 import type { PolicyType } from "@/lib/extract/parse";
@@ -25,7 +29,10 @@ export interface AnalyzeOutput {
   extraction: ExtractionSummary;
 }
 
-export async function analyzePolicy({ pdf }: AnalyzeInput, deps?: ExtractDeps): Promise<AnalyzeOutput> {
+export async function analyzePolicy(
+  { pdf }: AnalyzeInput,
+  deps?: ExtractDeps,
+): Promise<AnalyzeOutput> {
   const ex = await extractPolicyFacts(pdf, deps ?? (await defaultDeps()));
 
   const components = {
@@ -54,19 +61,28 @@ export async function analyzePolicy({ pdf }: AnalyzeInput, deps?: ExtractDeps): 
       components,
       trace,
       explanation: `Extracted ${ex.summary.quotesChecked} facts from the policy with ${ex.summary.model}; ${ex.summary.quotesVerified} of their quotes were confirmed in the page text. Rate lookup is not implemented yet.`,
-      warnings: ["Facts only — the commission-grid lookup is not implemented yet.", ...ex.warnings],
+      warnings: [
+        "Facts only — the commission-grid lookup is not implemented yet.",
+        ...ex.warnings,
+      ],
     },
   };
 }
 
-function applicability(c: "OD" | "TP", t: PolicyType | null): ComponentResult["applicability"] {
+function applicability(
+  c: "OD" | "TP",
+  t: PolicyType | null,
+): ComponentResult["applicability"] {
   if (!t) return "unknown";
   if (t === "SATP") return c === "OD" ? "not_applicable" : "applicable";
   if (t === "SAOD") return c === "TP" ? "not_applicable" : "applicable";
   return "applicable";
 }
 
-function pending(component: "OD" | "TP", app: ComponentResult["applicability"]): ComponentResult {
+function pending(
+  component: "OD" | "TP",
+  app: ComponentResult["applicability"],
+): ComponentResult {
   return {
     component,
     applicability: app,
@@ -87,14 +103,24 @@ function pending(component: "OD" | "TP", app: ComponentResult["applicability"]):
 async function defaultDeps(): Promise<ExtractDeps> {
   const env = getEnv();
   if (!env.GEMINI_API_KEY) {
-    throw new UserFacingError("AI extraction is not configured on this server (GEMINI_API_KEY is missing).");
+    throw new UserFacingError(
+      "AI extraction is not configured on this server (GEMINI_API_KEY is missing).",
+    );
   }
-  const models = [env.GEMINI_MODEL ?? "gemini-3.5-flash", ...env.GEMINI_FALLBACK_MODELS].filter(
-    (m, i, all) => all.indexOf(m) === i,
-  );
+  const models = [
+    env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
+    ...env.GEMINI_FALLBACK_MODELS,
+  ].filter((m, i, all) => all.indexOf(m) === i);
   const tools = await ocrAvailable();
   return {
-    llm: new GeminiExtractor({ apiKey: env.GEMINI_API_KEY, models, thinkingLevel: env.GEMINI_THINKING_LEVEL }),
-    ocr: tools.tesseract && tools.pdftoppm ? (buf, pages) => ocrPdfPages(buf, pages) : null,
+    llm: new GeminiExtractor({
+      apiKey: env.GEMINI_API_KEY,
+      models,
+      thinkingLevel: env.GEMINI_THINKING_LEVEL,
+    }),
+    ocr:
+      tools.tesseract && tools.pdftoppm
+        ? (buf, pages) => ocrPdfPages(buf, pages)
+        : null,
   };
 }

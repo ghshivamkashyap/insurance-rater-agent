@@ -1,0 +1,249 @@
+{
+  "recordedAt": "2026-11-27T17:31:09.814Z",
+  "model": "gemini-3.5-flash-lite",
+  "thinkingLevel": "LOW",
+  "promptVersion": "2026-11-27.2",
+  "durationMs": 8146,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "outcome": "ok",
+      "ms": 8115
+    }
+  ],
+  "raw": {
+    "insurer": {
+      "value": "Reliance General Insurance",
+      "page": 2,
+      "quote": "RELIANCE GENERAL INSURANCE",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousInsurer": {
+      "value": "Reliance General Insurance Company Ltd.",
+      "page": 13,
+      "quote": "Reliance General Insurance Company Ltd.",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyType": {
+      "value": "Private Car Package Policy- Schedule",
+      "page": 2,
+      "quote": "Reliance Private Car Package Policy- Schedule",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleClass": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "vehicleMake": {
+      "value": "RENAULT",
+      "page": 2,
+      "quote": "RENAULT KWID 1.0 RXT O",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "vehicleModel": {
+      "value": "KWID",
+      "page": 2,
+      "quote": "RENAULT KWID 1.0 RXT O",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "variant": {
+      "value": "1.0 RXT O",
+      "page": 2,
+      "quote": "RENAULT KWID 1.0 RXT O",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "bodyType": {
+      "value": "NA",
+      "page": 2,
+      "quote": "NA",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "fuelType": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "cubicCapacity": {
+      "value": "999",
+      "page": 2,
+      "quote": "999",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "manufactureYear": {
+      "value": "OCT-2020",
+      "page": 2,
+      "quote": "OCT-2020",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "registrationDate": {
+      "value": null,
+      "page": null,
+      "quote": null,
+      "confidence": 0,
+      "status": "not_found",
+      "note": null
+    },
+    "registrationNumber": {
+      "value": "UP16CS5830",
+      "page": 2,
+      "quote": "UP16CS5830",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "rtoLocation": {
+      "value": "UTTAR PRADESH - Noida",
+      "page": 2,
+      "quote": "UTTAR PRADESH - Noida",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "ncbPercent": {
+      "value": "25",
+      "page": 2,
+      "quote": "Deduct 25 % for NCB",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousNcbPercent": {
+      "value": "20",
+      "page": 13,
+      "quote": "NO CLAIM BONUS allowed under previous policy (%) 20",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyStartDate": {
+      "value": "23-Dec-2025",
+      "page": 2,
+      "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "policyEndDate": {
+      "value": "22-Dec-2026",
+      "page": 2,
+      "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "issueDate": {
+      "value": "12 Dec 2025",
+      "page": 2,
+      "quote": "12 Dec 2025",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyStartDate": {
+      "value": "23/12/2024",
+      "page": 5,
+      "quote": "From: 23/12/2024 To: 22/12/2025 midnight",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyEndDate": {
+      "value": "22-Dec-25",
+      "page": 13,
+      "quote": "Previous Policy Expiry 22-Dec-25",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "previousPolicyType": {
+      "value": "Package Policy",
+      "page": 13,
+      "quote": "Package Policy",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "odPremium": {
+      "value": "4,714.00",
+      "page": 2,
+      "quote": "TOTAL OWN DAMAGE PREMIUM 4,714.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "tpPremium": {
+      "value": "2,094.00",
+      "page": 2,
+      "quote": "Basic Liability (TPPD 1) 2,094.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "netPremium": {
+      "value": "7,233.00",
+      "page": 2,
+      "quote": "TOTAL PACKAGE PREMIUM (Sec I + II + III) 7,233.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "gst": {
+      "value": "1302.00",
+      "page": 2,
+      "quote": "IGST (@18%) 1302.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "totalPremium": {
+      "value": "8,535.00",
+      "page": 2,
+      "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "paOwnerDriver": {
+      "value": "375.00",
+      "page": 2,
+      "quote": "Total PA Premium 375.00",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    },
+    "addOnCovers": {
+      "value": "Nil Depreciation Cover, Loss of Personal Belongings, Consumable Expenses, Engine Protector, Key Protect Cover",
+      "page": 5,
+      "quote": "Nil Depreciation Cover, Loss of Personal Belongings, Consumable Expenses, Engine Protector, Key Protect Cover",
+      "confidence": 1,
+      "status": "found",
+      "note": null
+    }
+  }
+}

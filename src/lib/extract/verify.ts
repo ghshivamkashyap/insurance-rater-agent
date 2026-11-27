@@ -38,19 +38,39 @@ export function verifyQuote(
   citedPage: number | null | undefined,
   pages: PageText[],
 ): QuoteCheck {
-  if (!quote || !quote.trim()) return { verified: false, page: null, method: null, score: 0, note: "no quote given" };
+  if (!quote || !quote.trim())
+    return {
+      verified: false,
+      page: null,
+      method: null,
+      score: 0,
+      note: "no quote given",
+    };
   const withText = pages.filter((p) => p.source !== "none" && p.text.trim());
   if (withText.length === 0) {
-    return { verified: false, page: null, method: null, score: 0, note: "no page text to check against (scanned PDF, OCR unavailable)" };
+    return {
+      verified: false,
+      page: null,
+      method: null,
+      score: 0,
+      note: "no page text to check against (scanned PDF, OCR unavailable)",
+    };
   }
 
   const q = fold(quote);
   const qTokens = tokens(quote);
   const vTokens = value ? tokens(value) : [];
   // Cited page first, then the rest (the model sometimes cites a neighbouring page).
-  const ordered = [...withText].sort((a, b) => (a.page === citedPage ? -1 : b.page === citedPage ? 1 : a.page - b.page));
+  const ordered = [...withText].sort((a, b) =>
+    a.page === citedPage ? -1 : b.page === citedPage ? 1 : a.page - b.page,
+  );
 
-  let best: QuoteCheck = { verified: false, page: null, method: null, score: 0 };
+  let best: QuoteCheck = {
+    verified: false,
+    page: null,
+    method: null,
+    score: 0,
+  };
   for (const p of ordered) {
     const method = p.source as "text_layer" | "ocr";
     if (q && fold(p.text).includes(q)) {
@@ -58,9 +78,17 @@ export function verifyQuote(
       break;
     }
     const pageTokens = new Set(tokens(p.text));
-    const score = qTokens.length ? qTokens.filter((t) => pageTokens.has(t)).length / qTokens.length : 0;
+    const score = qTokens.length
+      ? qTokens.filter((t) => pageTokens.has(t)).length / qTokens.length
+      : 0;
     const valueOk = vTokens.every((t) => pageTokens.has(t));
-    if (score > best.score) best = { verified: score >= FUZZY_MIN && valueOk, page: p.page, method, score };
+    if (score > best.score)
+      best = {
+        verified: score >= FUZZY_MIN && valueOk,
+        page: p.page,
+        method,
+        score,
+      };
     if (best.verified) break;
   }
 

@@ -119,7 +119,13 @@ describe("classification", () => {
 
   it("vehicle class from any hint", () => {
     expect(normalizeVehicleClass("Private Car")).toBe("PRIVATE_CAR");
-    expect(normalizeVehicleClass(null, "Auto Secure - Liability Only Policy", "HATCH BACK")).toBe("PRIVATE_CAR");
+    expect(
+      normalizeVehicleClass(
+        null,
+        "Auto Secure - Liability Only Policy",
+        "HATCH BACK",
+      ),
+    ).toBe("PRIVATE_CAR");
     expect(normalizeVehicleClass("Two Wheeler")).toBe("TWO_WHEELER");
     expect(normalizeVehicleClass(null, null, null)).toBeNull();
   });

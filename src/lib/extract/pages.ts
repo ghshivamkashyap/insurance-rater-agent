@@ -16,7 +16,9 @@ export const MIN_TEXT_LAYER_CHARS = 40;
  * Opens the PDF with pdf.js and reads each page's text layer. Unreadable, encrypted or empty PDFs
  * become clear user-facing errors.
  */
-export async function readTextLayer(pdf: Buffer): Promise<{ pageCount: number; pages: PageText[] }> {
+export async function readTextLayer(
+  pdf: Buffer,
+): Promise<{ pageCount: number; pages: PageText[] }> {
   let doc: Awaited<ReturnType<typeof getDocumentProxy>> | undefined;
   try {
     doc = await getDocumentProxy(new Uint8Array(pdf));
@@ -33,9 +35,13 @@ export async function readTextLayer(pdf: Buffer): Promise<{ pageCount: number; p
     if (err instanceof UserFacingError) throw err;
     const name = (err as { name?: string })?.name ?? "";
     if (name === "PasswordException") {
-      throw new UserFacingError("The PDF is password-protected. Upload an unlocked copy.");
+      throw new UserFacingError(
+        "The PDF is password-protected. Upload an unlocked copy.",
+      );
     }
-    throw new UserFacingError("The file could not be read as a PDF (it may be corrupted).");
+    throw new UserFacingError(
+      "The file could not be read as a PDF (it may be corrupted).",
+    );
   } finally {
     // pdf.js: release worker/memory via the loading task (PDFDocumentProxy has no destroy() in this version).
     await doc?.loadingTask.destroy().catch(() => undefined);
@@ -52,13 +58,17 @@ export async function addOcrText(
   wanted: number[],
   ocr: OcrFn | null,
 ): Promise<{ pages: PageText[]; ocrPages: number[]; ocrError: string | null }> {
-  const todo = [...new Set(wanted)].filter((p) => pages[p - 1]?.source === "none").sort((a, b) => a - b);
+  const todo = [...new Set(wanted)]
+    .filter((p) => pages[p - 1]?.source === "none")
+    .sort((a, b) => a - b);
   if (!ocr || todo.length === 0) return { pages, ocrPages: [], ocrError: null };
   try {
     const texts = await ocr(pdf, todo);
     const next = pages.map((p) => {
       const t = texts.get(p.page);
-      return t && t.trim() ? { page: p.page, text: t, source: "ocr" as const } : p;
+      return t && t.trim()
+        ? { page: p.page, text: t, source: "ocr" as const }
+        : p;
     });
     return { pages: next, ocrPages: [...texts.keys()], ocrError: null };
   } catch (err) {
