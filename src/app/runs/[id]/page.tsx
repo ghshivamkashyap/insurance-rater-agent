@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RunView } from "@/components/run-view";
+import { RunSkeleton, RunView } from "@/components/run-view";
 
 /**
  * The run id is runtime data (no generateStaticParams), so with Cache Components it must be read
@@ -7,7 +7,7 @@ import { RunView } from "@/components/run-view";
  */
 export default function RunPage({ params }: PageProps<"/runs/[id]">) {
   return (
-    <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
+    <Suspense fallback={<RunSkeleton />}>
       {params.then(({ id }) => (
         <RunView id={id} />
       ))}

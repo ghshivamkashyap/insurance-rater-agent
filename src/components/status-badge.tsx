@@ -1,30 +1,110 @@
+import {
+  Check,
+  CircleCheck,
+  CircleHelp,
+  CircleSlash,
+  Clock,
+  LoaderCircle,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { ResultState, RunStatus } from "@/lib/types";
 
-const RUN_STYLE: Record<RunStatus, string> = {
-  queued: "bg-muted text-muted-foreground",
-  processing: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200",
-  done: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-  failed: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
+type Variant = "success" | "warning" | "neutral" | "info" | "danger";
+
+const RUN_META: Record<
+  RunStatus,
+  { label: string; variant: Variant; icon: LucideIcon; spin?: boolean }
+> = {
+  queued: { label: "Queued", variant: "neutral", icon: Clock },
+  processing: {
+    label: "Processing",
+    variant: "info",
+    icon: LoaderCircle,
+    spin: true,
+  },
+  done: { label: "Done", variant: "success", icon: Check },
+  failed: { label: "Failed", variant: "danger", icon: X },
 };
 
-const STATE_STYLE: Record<ResultState, string> = {
-  resolved:
-    "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-  ambiguous:
-    "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  unsupported: "bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200",
+/** Visual language for the three result states, shared by badges, cards and the summary. */
+export const STATE_META: Record<
+  ResultState,
+  {
+    label: string;
+    variant: Variant;
+    icon: LucideIcon;
+    /** text colour class */
+    text: string;
+    /** soft background class */
+    soft: string;
+    /** border class */
+    border: string;
+    /** one-line meaning for tooltips and summaries */
+    meaning: string;
+  }
+> = {
+  resolved: {
+    label: "Resolved",
+    variant: "success",
+    icon: CircleCheck,
+    text: "text-success",
+    soft: "bg-success-soft",
+    border: "border-success-border",
+    meaning: "A rate was found in the grid, with its exact cell.",
+  },
+  ambiguous: {
+    label: "Ambiguous",
+    variant: "warning",
+    icon: CircleHelp,
+    text: "text-warning",
+    soft: "bg-warning-soft",
+    border: "border-warning-border",
+    meaning: "A missing or uncertain fact changes the rate.",
+  },
+  unsupported: {
+    label: "Unsupported",
+    variant: "neutral",
+    icon: CircleSlash,
+    text: "text-muted-foreground",
+    soft: "bg-neutral-soft",
+    border: "border-border",
+    meaning: "The supplied grid has no rate for this case.",
+  },
 };
 
-export function RunStatusBadge({ status }: { status: RunStatus }) {
+export function RunStatusBadge({
+  status,
+  className,
+}: {
+  status: RunStatus;
+  className?: string;
+}) {
+  const m = RUN_META[status];
+  const Icon = m.icon;
   return (
-    <Badge className={cn("capitalize", RUN_STYLE[status])}>{status}</Badge>
+    <Badge variant={m.variant} className={className}>
+      <Icon className={cn(m.spin && "animate-spin")} aria-hidden />
+      {m.label}
+    </Badge>
   );
 }
 
-export function StateBadge({ state }: { state: ResultState }) {
+export function StateBadge({
+  state,
+  className,
+}: {
+  state: ResultState;
+  className?: string;
+}) {
+  const m = STATE_META[state];
+  const Icon = m.icon;
   return (
-    <Badge className={cn("capitalize", STATE_STYLE[state])}>{state}</Badge>
+    <Badge variant={m.variant} className={className} title={m.meaning}>
+      <Icon aria-hidden />
+      {m.label}
+    </Badge>
   );
 }

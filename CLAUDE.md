@@ -513,6 +513,7 @@ On the live URL, test at least one PDF that is **not** in the samples, one non-m
 | 2026-11-27 | Q1/Q2/Q3 adopted (user): overall resolved if ≥1 applicable component resolved and none ambiguous; fuel inferred from a small single-fuel model table when it changes the rate; HDFC slab = net OD premium | See docs/ASSUMPTIONS.md |
 | 2026-11-27 | One resolver module per insurer over grid-specific rule JSON (shared `decide()` + engine), not a generic rule interpreter | The four grids differ too much (zone maps, notes, T&C adjustments, cluster columns); explicit code is easier to review and test |
 | 2026-11-27 | Rule files imported (bundled) rather than read from disk at runtime | Works in the standalone Docker build without file tracing config |
+| 2026-11-29 | UI redesign: zinc base + one indigo accent, semantic success/warning/danger tokens in `globals.css`, dark mode follows the OS (`prefers-color-scheme`), shadcn tabs/tooltip/skeleton/input added as local code, no new npm deps | Premium, consistent look; result states keep one colour language (green resolved / amber ambiguous / grey unsupported) across badges, cards and the trace |
 
 ---
 

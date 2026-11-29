@@ -2,15 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import {
+  LoaderCircle,
+  MessageCircleQuestion,
+  TriangleAlert,
+} from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   ANSWER_LABELS,
   TATA_TYPES,
@@ -37,8 +37,8 @@ const INPUTS: Record<
   ncbPercent: { type: "number" },
   paOwnerDriver: {
     options: [
-      ["yes", "Yes — included"],
-      ["no", "No — not included"],
+      ["yes", "Yes, included"],
+      ["no", "No, not included"],
     ],
   },
   rtoLocation: { type: "text" },
@@ -65,10 +65,8 @@ const INPUTS: Record<
     ],
   },
   tataType: { options: TATA_TYPES.map((t) => [t, t]) },
-  treatLapseAsContinuous: { options: [["yes", "Yes — rate it as continuous"]] },
+  treatLapseAsContinuous: { options: [["yes", "Yes, rate it as continuous"]] },
 };
-
-const field = "w-full rounded-md border bg-background px-2 py-1.5 text-sm";
 
 /** "Answer and re-rate": supplies the missing facts a result asks for and opens the re-rated run. */
 export function ClarifyForm({
@@ -114,63 +112,79 @@ export function ClarifyForm({
   }
 
   return (
-    <Card className="border-amber-300 dark:border-amber-800">
-      <CardHeader>
-        <CardTitle>Answer and re-rate</CardTitle>
-        <CardDescription>
-          {questions.join(" ")} Your answers are recorded as reviewer-supplied
-          facts and the policy is re-rated from the grid (the AI is not called
-          again). The original run is kept.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="space-y-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {known.map((k) => {
-              const def = INPUTS[k];
-              return (
-                <label key={k} className="space-y-1 text-sm">
-                  <span className="font-medium">{ANSWER_LABELS[k]}</span>
-                  {def.options ? (
-                    <select
-                      className={field}
-                      value={values[k] ?? ""}
-                      onChange={(e) =>
-                        setValues({ ...values, [k]: e.target.value })
-                      }
-                    >
-                      <option value="">— choose —</option>
-                      {def.options.map(([v, label]) => (
-                        <option key={v} value={v}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      className={field}
-                      type={def.type}
-                      inputMode={def.type === "number" ? "decimal" : undefined}
-                      value={values[k] ?? ""}
-                      onChange={(e) =>
-                        setValues({ ...values, [k]: e.target.value })
-                      }
-                    />
-                  )}
-                </label>
-              );
-            })}
-          </div>
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
+    <section className="overflow-hidden rounded-xl border border-warning-border bg-card shadow-card">
+      <header className="flex gap-3 border-b border-warning-border bg-warning-soft px-5 py-4">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-card text-warning shadow-xs">
+          <MessageCircleQuestion className="size-4" aria-hidden />
+        </span>
+        <div className="space-y-1">
+          <h3 className="text-[0.9375rem] font-semibold tracking-tight">
+            Answer and re-rate
+          </h3>
+          {questions.length > 0 && (
+            <p className="text-[0.8125rem] text-pretty text-foreground/80">
+              {questions.join(" ")}
+            </p>
           )}
-          <Button type="submit" disabled={busy}>
+        </div>
+      </header>
+      <form onSubmit={submit} className="space-y-4 px-5 py-5">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {known.map((k) => {
+            const def = INPUTS[k];
+            const id = `answer-${k}`;
+            const set = (v: string) => setValues({ ...values, [k]: v });
+            return (
+              <div key={k} className="space-y-1.5">
+                <label htmlFor={id} className="text-[0.8125rem] font-medium">
+                  {ANSWER_LABELS[k]}
+                </label>
+                {def.options ? (
+                  <NativeSelect
+                    id={id}
+                    value={values[k] ?? ""}
+                    disabled={busy}
+                    onChange={(e) => set(e.target.value)}
+                  >
+                    <option value="">Choose…</option>
+                    {def.options.map(([v, label]) => (
+                      <option key={v} value={v}>
+                        {label}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                ) : (
+                  <Input
+                    id={id}
+                    type={def.type}
+                    inputMode={def.type === "number" ? "decimal" : undefined}
+                    value={values[k] ?? ""}
+                    disabled={busy}
+                    onChange={(e) => set(e.target.value)}
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {error && (
+          <Alert variant="destructive" className="animate-fade-up">
+            <TriangleAlert />
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+        <div className="flex flex-col-reverse gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-pretty text-muted-foreground">
+            Answers are saved as reviewer-supplied facts and the policy is
+            re-rated from the grid. The AI is not called again and the original
+            run is kept.
+          </p>
+          <Button type="submit" disabled={busy} className="shrink-0">
+            {busy && <LoaderCircle className="animate-spin" aria-hidden />}
             {busy ? "Re-rating…" : "Re-rate with these answers"}
           </Button>
-        </form>
-      </CardContent>
-    </Card>
+        </div>
+      </form>
+    </section>
   );
 }
